@@ -1,0 +1,958 @@
+/* CCE Signature — preview 1, based on StableOS 4.74.0.
+   Presentation only. Preserve public-home layout, safe areas, permissions,
+   data, actions, prices and language switching. */
+:root {
+  --signature-navy-deep: #142039;
+  --signature-gold-light: #E3C681;
+  --signature-gold-ink: #795919;
+  --signature-shadow: 0 12px 32px rgba(30,43,74,.065);
+  --signature-hairline: #E6DECD;
+  --cce-shadow-card: var(--signature-shadow);
+  --cce-radius-lg: 1.375rem;
+}
+
+/* The redesigned 4.74 home already has its own responsive composition. */
+:root body .ph {
+  --ph-cream: var(--page);
+  --ph-gold-ink: var(--signature-gold-ink);
+  --ph-line: var(--signature-hairline);
+}
+.ph .ph-hero {
+  background: radial-gradient(ellipse at 75% 0%, #32476D 0%, #1A2744 47%, #111A30 100%);
+  border-block-end: 1px solid var(--gold);
+}
+.ph .ph-arc { border-color: rgba(227,198,129,.20); }
+.ph .ph-hero h1 { letter-spacing: normal; }
+.ph .ph-lead { color: #E0E5EF; }
+.ph .ph-fact span { color: #D5DBE6; }
+:root body .ph .ph-btn-gold {
+  background: linear-gradient(160deg,#E3C681,#C9A24C) !important;
+  border-color: #E3C681 !important;
+}
+.ph .ph-tile {
+  border: 1px solid rgba(227,198,129,.3);
+  box-shadow: var(--signature-shadow);
+}
+.ph .ph-t-navy { background: linear-gradient(145deg,#304569,#142039); }
+.ph .ph-t-gold { background: linear-gradient(145deg,#80652F,#61481F); }
+.ph .ph-t-green { background: linear-gradient(145deg,#3F6252,#283F35); }
+.ph .ph-t-clay { background: linear-gradient(145deg,#875747,#633C30); }
+.ph .ph-tile p { color: #F4F0E9; }
+.ph .ph-price-card {
+  border-radius: 20px;
+  box-shadow: var(--signature-shadow);
+  border-block-start: 2px solid var(--gold);
+}
+.ph .ph-row b,.ph .ph-fact b { font-variant-numeric: tabular-nums; }
+.ph .ph-footer { color: #C5CDDA; }
+.ph .ph-contact p { color: #D5DBE6; }
+.ph .ph-tabbar { border-color: rgba(227,198,129,.38); }
+
+/* Member login: retain all inputs, handlers and auth flow. */
+:root body #page-admin .login-wrap {
+  background: radial-gradient(ellipse at 50% 0%, #EEE4CE 0%, transparent 62%), var(--page) !important;
+}
+:root body #page-admin .login-box {
+  border-block-start: 3px solid var(--gold) !important;
+  box-shadow: 0 18px 45px rgba(30,43,74,.10) !important;
+}
+:root body #page-admin .login-title { font-weight: 800; }
+:root body #page-admin .login-btn {
+  background: linear-gradient(145deg, var(--navy), var(--signature-navy-deep)) !important;
+  color: #fff !important;
+}
+
+/* Finance overview: feature the existing net profit, never relabel data. */
+html body #page-main-dashboard .dash-hero-card {
+  background: linear-gradient(145deg, var(--navy), var(--signature-navy-deep));
+  border: 1px solid rgba(227,198,129,.48);
+  color: #fff;
+  box-shadow: var(--signature-shadow);
+  border-radius: 22px;
+  padding: 20px;
+}
+html body #page-main-dashboard .dash-hero-card > small { color: #E3C681; }
+html body #page-main-dashboard .dash-hero-value { font-variant-numeric: tabular-nums; color: #fff; }
+html body #page-main-dashboard .dash-hero-value.pos { color: #A8E4C0; }
+html body #page-main-dashboard .dash-hero-value.neg { color: #FFC1B9; }
+html body #page-main-dashboard .dash-hero-row > div {
+  background: rgba(255,255,255,.085);
+  border: 1px solid rgba(255,255,255,.12);
+}
+html body #page-main-dashboard .dash-hero-row i { color: #D8DFEC; }
+html body #page-main-dashboard .dash-hero-row strong { color: #fff; }
+html body #page-main-dashboard .dash-kpi,
+html body #page-main-dashboard .stat-box {
+  border-radius: 18px;
+  box-shadow: var(--signature-shadow);
+}
+html body #page-main-dashboard .stat-value,
+html body #page-main-dashboard .dash-kpi strong { font-variant-numeric: tabular-nums; }
+html body #page-main-dashboard .dash-kpi.warn strong { color: var(--signature-gold-ink); }
+
+
+
+/* Compare figures need light semantic colours on the navy financial card. */
+html body #page-main-dashboard .dash-hero-cmp.up { color: #A8E4C0; }
+html body #page-main-dashboard .dash-hero-cmp.down { color: #FFC1B9; }
+html body #page-main-dashboard .dash-hero-cmp span { color: #D8DFEC; }
+html body #page-main-dashboard .dash-hero-card small { color: #E3C681; }
+
+/* Club mark replaces the decorative lock; auth controls remain untouched. */
+:root body #page-admin .login-icon {
+  width: 88px;
+  height: 88px;
+  background: var(--signature-navy-deep) !important;
+  border: 1px solid var(--gold) !important;
+  border-radius: 22px !important;
+  display: grid;
+  place-items: center;
+  margin-inline: auto;
+}
+:root body #page-admin .login-icon img {
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+}
+
+/* Keep existing five navigation destinations and responsive layout. */
+html body.member-authenticated #dashGroupNav .nv-ic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+html body.member-authenticated #dashGroupNav .nv-ic svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+  flex: none;
+}
+@media (max-width:700px) {
+  html body.member-authenticated #dashGroupNav .nav-group-btn {
+    min-height: 44px !important;
+    min-width: 0 !important;
+  }
+  html body.member-authenticated #dashGroupNav .nav-group-btn.active {
+    color: var(--signature-gold-ink) !important;
+  }
+  html body.member-authenticated #dashGroupNav .nav-group-btn .nv-ic {
+    filter: none;
+  }
+  html body #page-main-dashboard .dash-hero-card { padding: 16px; }
+  :root body .ph .ph-nav .ph-btn-sm { min-height: 44px; }
+}
+html body :is(.ph,#page-admin,#page-dashboard) :is(button,a):focus-visible {
+  outline: 2px solid var(--signature-gold-ink) !important;
+  outline-offset: 3px;
+}
+html body .ph :is(.ph-hero,.ph-contact,.ph-tabbar) :is(button,a):focus-visible,
+html body #page-dashboard .dash-hero-card :is(button,a):focus-visible {
+  outline-color: var(--signature-gold-light) !important;
+}
+
+/* Signature phase 2 — horse passport, health centre and care records.
+   Scope to existing horse/health elements; no data or state rules changed. */
+html body #page-horses .horse-card.hcard {
+  background: var(--surface);
+  border: 1px solid var(--signature-hairline);
+  border-inline-start: 3px solid var(--gold);
+  border-radius: 18px;
+  box-shadow: var(--signature-shadow);
+}
+html body #page-horses .hcard-avatar,
+html body #page-health .stable-horse-avatar {
+  display: grid;
+  place-items: center;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(227,198,129,.55);
+  border-radius: 15px;
+  background: linear-gradient(145deg,var(--navy),var(--signature-navy-deep));
+  color: var(--signature-gold-light);
+}
+html body :is(#page-horses .hcard-avatar,#page-health .stable-horse-avatar) .cce-ic {
+  width: 26px;
+  height: 26px;
+  color: inherit;
+}
+html body #page-horses .hcard-body .horse-name {
+  font-size: 16px !important;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+html body #page-horses .hcard-body .horse-meta {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+html body #page-horses .hcard-btn {
+  min-width: 44px;
+  width: 44px;
+  min-height: 44px !important;
+  height: 44px;
+}
+html body #page-horses .hcard-actions { flex-wrap: wrap; }
+html body #page-health .stable-health-head {
+  background: linear-gradient(145deg,var(--navy),var(--signature-navy-deep)) !important;
+  border-color: var(--gold) !important;
+  color: #fff !important;
+  box-shadow: var(--signature-shadow) !important;
+}
+html body #page-health .stable-health-head h2 { color: #fff !important; }
+html body #page-health .stable-health-head p { color: #D8DFEC !important; }
+html body #page-health .stable-kicker { color: var(--signature-gold-light) !important; }
+html body #page-health .health-stat-grid button {
+  text-align: start;
+  border-color: var(--signature-hairline);
+  box-shadow: var(--signature-shadow);
+}
+html body #page-health .health-stat-grid b { font-variant-numeric: tabular-nums; }
+html body #page-health .health-stat-grid span { color: var(--muted); }
+html body #page-health :is(.health-alert-panel,.health-horses-panel) {
+  border-color: var(--signature-hairline);
+  box-shadow: var(--signature-shadow);
+}
+html body #page-health .health-panel-title span {
+  color: var(--signature-gold-ink);
+  letter-spacing: normal;
+}
+html body #page-health .stable-horse-card {
+  text-align: start;
+  border-color: var(--signature-hairline);
+  box-shadow: 0 4px 16px rgba(30,43,74,.045);
+}
+html body #page-health .stable-horse-card:hover { border-color: var(--gold); }
+html body #page-health .stable-horse-main strong { font-weight: 800; }
+html body #page-health .stable-horse-meta span {
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+}
+html body #page-health .health-alert {
+  text-align: start;
+  border-color: var(--signature-hairline);
+  min-height: 44px;
+}
+html body #page-health .health-alert>span { flex: 0 0 25px; }
+html body #page-health .health-alert.urgent { border-inline-start: 3px solid var(--red); padding-inline-start: 8px; }
+html body #page-health .health-score { font-variant-numeric: tabular-nums; }
+html body #page-health .health-score.watch { color: var(--signature-gold-ink); }
+
+/* Passport-style profile without fake photos or invented health values. */
+html body .horse-profile-shell { gap: 18px; min-width: 0; }
+html body .horse-profile-shell .horse-profile-hero {
+  background: radial-gradient(ellipse at 80% 0%,#35476B 0%,transparent 70%),
+    linear-gradient(145deg,var(--navy),var(--signature-navy-deep));
+  border: 1px solid var(--gold);
+  box-shadow: var(--signature-shadow);
+  border-radius: 20px;
+  padding: 20px;
+}
+html body .horse-profile-shell .horse-profile-identity,
+html body .horse-profile-shell .horse-profile-identity>div { min-width: 0; }
+html body .horse-profile-shell .horse-profile-identity>span {
+  display: grid;
+  place-items: center;
+  flex: 0 0 56px;
+  width: 56px;
+  height: 56px;
+  border: 1px solid rgba(227,198,129,.5);
+  background: rgba(255,255,255,.06);
+  color: var(--signature-gold-light);
+  border-radius: 16px;
+}
+html body .horse-profile-shell .horse-profile-identity>span .cce-ic {
+  width: 32px;
+  height: 32px;
+  color: inherit;
+}
+html body .horse-profile-shell .horse-profile-identity h3 {
+  color: #fff;
+  font-size: clamp(18px,3vw,28px);
+  font-weight: 800;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+html body .horse-profile-shell .horse-profile-identity p { color: #D8DFEC; overflow-wrap: anywhere; }
+html body .horse-profile-shell .horse-profile-score {
+  flex: 0 0 86px;
+  min-height: 72px;
+  border: 1px solid rgba(227,198,129,.4);
+  background: rgba(255,255,255,.08);
+  font-variant-numeric: tabular-nums;
+}
+html body .horse-profile-shell .horse-profile-score b { color: #fff; line-height: 1.25; }
+html body .horse-profile-shell .horse-profile-score span { color: #D8DFEC; }
+html body .horse-profile-shell .horse-profile-score.good b { color: #A8E4C0; }
+html body .horse-profile-shell .horse-profile-score.watch b { color: var(--signature-gold-light); }
+html body .horse-profile-shell .horse-profile-score.risk b { color: #FFC1B9; }
+html body .horse-profile-shell .horse-profile-tabs {
+  gap: 6px;
+  padding: 5px;
+  margin-inline: 0;
+  background: var(--page);
+  border: 1px solid var(--signature-hairline);
+  border-radius: 16px;
+  scrollbar-width: thin;
+}
+html body .horse-profile-shell .horse-profile-tab {
+  min-height: 44px;
+  flex: 0 0 auto;
+  color: var(--ink);
+  border-color: transparent;
+  background: transparent;
+}
+html body .horse-profile-shell .horse-profile-tab.active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+html body .horse-profile-shell .profile-summary-grid>div {
+  min-width: 0;
+  background: var(--surface);
+  border-color: var(--signature-hairline);
+  border-radius: 14px;
+  padding: 14px;
+}
+html body .horse-profile-shell .profile-summary-grid span {
+  color: var(--signature-gold-ink);
+  font-weight: 700;
+  text-transform: none;
+  font-size: 12px;
+}
+html body .horse-profile-shell .profile-summary-grid b {
+  font-size: 14px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+html body .horse-profile-shell .profile-form {
+  background: var(--page);
+  border: 1px solid var(--signature-hairline);
+  border-radius: 16px;
+  padding: 16px;
+}
+html body .horse-profile-shell .profile-form .form-group { min-width: 0; margin: 0; }
+html body .horse-profile-shell .profile-toolbar { flex-wrap: wrap; }
+html body .horse-profile-shell .profile-toolbar h4 { font-weight: 800; }
+html body .horse-profile-shell .profile-toolbar p { line-height: 1.6; }
+html body .horse-profile-shell .profile-toolbar .btn { min-height: 44px; }
+html body .horse-profile-shell .record-card {
+  min-width: 0;
+  background: var(--surface);
+  border-color: var(--signature-hairline);
+  border-radius: 16px;
+  padding: 16px;
+}
+html body .horse-profile-shell .record-card>* { min-width: 0; overflow-wrap: anywhere; }
+html body .horse-profile-shell .record-date {
+  color: var(--signature-gold-ink);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+html body .horse-profile-shell .record-card b { font-size: 15px; }
+html body .horse-profile-shell .record-card p { line-height: 1.6; }
+html body .horse-profile-shell .record-card button {
+  min-height: 44px;
+  border: 1px solid var(--signature-hairline);
+  color: var(--ink);
+  padding-inline: 12px;
+}
+html body .horse-profile-shell .record-card button[onclick^="deleteHealthRecord("] { color: var(--red); }
+html body .horse-profile-shell .record-card :is(button[onclick^="completeCare("],button[onclick^="completeVaccine("]) { color: var(--green); }
+html body .horse-profile-shell .record-card.vaccine.overdue,
+html body .horse-profile-shell .record-card.task.urgent {
+  border-inline-start: 3px solid var(--red);
+}
+html body .horse-profile-shell .record-card.vaccine.completed { border-inline-start: 3px solid var(--green); }
+html body .horse-profile-shell .horse-timeline>div {
+  grid-template-columns: minmax(64px,90px) 16px minmax(0,1fr);
+}
+html body .horse-profile-shell .horse-timeline time { text-align: end; overflow-wrap: anywhere; }
+html body .horse-profile-shell .horse-timeline>div>span { height: auto; width: 16px; align-self: stretch; background: transparent; border-radius: 0; }
+html body .horse-profile-shell .horse-timeline>div>span::before {
+  content: ""; position: absolute; inset-block-start: 0; inset-inline-start: 3px;
+  width: 10px; height: 10px; background: var(--gold); border-radius: 50%; z-index: 1;
+}
+html body .horse-profile-shell .horse-timeline>div>span::after {
+  inset-inline-start: 7px; left: auto; top: 10px; bottom: -9px; height: auto;
+  background: var(--signature-hairline);
+}
+html body .horse-profile-shell .horse-timeline>div:last-child>span::after { display: none; }
+html body .horse-profile-shell .horse-timeline article { overflow-wrap: anywhere; }
+html body .horse-profile-shell .horse-timeline small { color: var(--signature-gold-ink); }
+html body :is(#page-health,.horse-profile-shell) .health-empty {
+  background: var(--page);
+  border: 1px dashed var(--signature-hairline);
+  border-radius: 14px;
+}
+html body :is(#page-horses,#page-health,.horse-profile-shell) :is(button,a):focus-visible {
+  outline: 2px solid var(--signature-gold-ink) !important;
+  outline-offset: 2px;
+}
+@media (max-width:760px) {
+  html body .horse-profile-shell .horse-profile-hero { padding: 14px; gap: 10px; }
+  html body .horse-profile-shell .horse-profile-identity { gap: 8px; }
+  html body .horse-profile-shell .horse-profile-identity>span { flex-basis: 42px; width: 42px; height: 42px; }
+  html body .horse-profile-shell .horse-profile-identity>span .cce-ic { width: 25px; height: 25px; }
+  html body .horse-profile-shell .horse-profile-score { flex-basis: 68px; width: 68px; height: 64px; min-height: 64px; }
+  html body .horse-profile-shell .profile-summary-grid>div { padding: 11px; }
+  html body .horse-profile-shell .profile-form { padding: 12px; }
+  html body .horse-profile-shell .record-actions { justify-content: flex-start; }
+  html body .horse-profile-shell .profile-actions .btn { width: 100%; }
+}
+@media (max-width:380px) {
+  html body .horse-profile-shell .horse-profile-hero { flex-wrap: wrap; }
+  html body .horse-profile-shell .horse-profile-score { flex-basis: 100%; width: 100%; }
+}
+
+/* Signature phase 3 — Booking Experience.
+   Keep existing form fields, inline selection states, availability, prices,
+   submission handlers and booking/payment state separation intact. */
+html body :is(#page-booking,#page-training,#page-livery,#page-lease) .service-hero {
+  background: radial-gradient(ellipse at 75% 0%,#35476B 0%,transparent 72%),
+    linear-gradient(145deg,var(--navy),var(--signature-navy-deep)) !important;
+  color: #fff !important;
+  border-block-end: 1px solid var(--gold);
+}
+html body :is(#page-booking,#page-training,#page-livery,#page-lease) .hero-title {
+  color: #fff !important;
+  font-weight: 800;
+  line-height: 1.3;
+}
+html body :is(#page-booking,#page-training,#page-livery,#page-lease) .hero-sub {
+  color: var(--signature-gold-light) !important;
+  line-height: 1.6;
+}
+html body :is(#page-booking,#page-training,#page-livery,#page-lease) .hero-icon {
+  background: rgba(255,255,255,.07);
+  border-color: rgba(227,198,129,.5);
+  color: var(--signature-gold-light);
+  box-shadow: none;
+}
+html body :is(#page-booking,#page-training,#page-livery,#page-lease) .hero-icon .cce-ic {
+  width: 34px;
+  height: 34px;
+  color: inherit;
+}
+html body :is(#page-booking,#page-training,#page-livery,#page-lease) .container {
+  max-width: 740px !important;
+}
+html body :is(#page-booking,#page-training,#page-livery,#page-lease) .card {
+  border: 1px solid var(--signature-hairline);
+  border-radius: 20px;
+  box-shadow: var(--signature-shadow);
+}
+html body :is(#page-booking,#page-training,#page-livery,#page-lease) .card-title {
+  gap: 10px;
+  line-height: 1.6;
+  font-weight: 800;
+  color: var(--ink);
+}
+html body :is(#page-booking,#page-training,#page-livery,#page-lease) .card-title .cce-ic {
+  color: var(--signature-gold-ink);
+  flex-shrink: 0;
+}
+html body :is(#page-booking,#page-training,#page-livery,#page-lease) .steps {
+  gap: 8px;
+  margin-block-end: 20px;
+}
+html body :is(#page-booking,#page-training,#page-livery,#page-lease) .step {
+  min-width: 0;
+  border-radius: 14px;
+  padding: 10px 8px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+html body :is(#page-booking,#page-training,#page-livery,#page-lease) .step strong {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  margin: 0 auto 6px;
+  background: var(--page);
+  color: var(--signature-gold-ink);
+  font-variant-numeric: tabular-nums;
+}
+html body :is(#page-booking,#page-training,#page-livery,#page-lease) .step.active {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+}
+html body :is(#page-booking,#page-training,#page-livery,#page-lease) .step.active strong {
+  background: var(--gold);
+  color: var(--navy);
+}
+html body :is(#page-booking,#page-training,#page-livery,#page-lease) .form-group {
+  min-width: 0;
+}
+html body :is(#page-booking,#page-training,#page-livery,#page-lease) .form-group>label:first-child:not(:has(input)) {
+  color: var(--ink-soft) !important;
+  line-height: 1.55 !important;
+}
+
+/* Public offers: clearly distinguish selected, available and sold-out. */
+html body #page-booking .ride-card,
+html body #page-training .pkg-card {
+  border: 2px solid var(--signature-hairline);
+  border-radius: 18px;
+  padding: 18px 12px;
+  box-shadow: 0 5px 16px rgba(30,43,74,.04);
+}
+html body #page-booking .ride-card:not(.is-disabled):hover,
+html body #page-training .pkg-card:hover {
+  border-color: var(--gold);
+  transform: none;
+}
+html body #page-booking .ride-card.selected,
+html body #page-training .pkg-card.selected {
+  border-color: var(--gold);
+  background: #FBF5E8;
+  box-shadow: inset 0 0 0 1px var(--gold),0 5px 16px rgba(30,43,74,.06);
+}
+html body #page-booking .ride-card.is-disabled {
+  opacity: .52;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+html body #page-booking .ride-name,
+html body #page-training .pkg-name {
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+html body #page-booking .ride-price,
+html body #page-training .pkg-price {
+  font-size: 23px;
+  color: var(--signature-gold-ink);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+html body #page-training .pkg-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-inline: auto;
+  background: var(--page);
+  border: 1px solid var(--signature-hairline);
+  border-radius: 15px;
+  color: var(--signature-gold-ink);
+}
+html body #page-training .pkg-icon .cce-ic { width: 25px; height: 25px; color: inherit; }
+html body #page-training .pkg-card.popular::before {
+  color: var(--navy);
+  font-weight: 800;
+}
+html body #page-training .packages { gap: 15px; }
+html body #page-training .selected-pkg-box {
+  border-radius: 16px;
+  background: var(--page);
+  border-color: var(--gold);
+}
+html body #page-training .selected-pkg-box .pkg-value { color: var(--signature-gold-ink); }
+
+/* Availability and session scheduling; never override hidden/display logic. */
+html body #page-booking .ride-capacity-summary {
+  background: var(--page);
+  border: 1px solid var(--signature-hairline);
+  border-radius: 16px;
+}
+html body #page-booking .capacity-number {
+  background: var(--navy);
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+html body #page-booking .ride-sold-out { border-radius: 16px; }
+html body #page-training #sessionSlots>div {
+  background: var(--page) !important;
+  border: 1px solid var(--signature-hairline);
+  border-radius: 16px !important;
+  padding: 14px !important;
+}
+html body #page-training #sessionSlots>div>div:first-child {
+  color: var(--signature-gold-ink) !important;
+  font-weight: 800 !important;
+}
+html body #page-training #sessionSlots .form-group { margin-bottom: 0; }
+
+/* Preserve the existing inline border/background applied by selectLiveryType. */
+html body #page-livery :is(#lv-type-full,#lv-type-ac) {
+  min-width: 0;
+  border-radius: 18px !important;
+  box-shadow: 0 5px 16px rgba(30,43,74,.04);
+  overflow-wrap: anywhere;
+}
+html body #page-livery :is(#lv-type-full,#lv-type-ac)>div:nth-child(3) {
+  color: var(--signature-gold-ink) !important;
+  font-weight: 800 !important;
+  font-variant-numeric: tabular-nums;
+}
+html body #page-livery :is(#lv-type-full,#lv-type-ac)>div:first-child { color: var(--signature-gold-ink); }
+html body #page-livery label:has(:is(#lv-shower,#lv-vip-shower,#lv-cleaning,#lv-outdoor-leading,#lv-training,#lv-teben,#lv-hay,#lv-wooddust)) {
+  min-height: 44px;
+  background: var(--page) !important;
+  border: 1px solid var(--signature-hairline);
+  border-radius: 12px !important;
+}
+html body #page-livery label:has(:is(#lv-shower,#lv-vip-shower,#lv-cleaning,#lv-outdoor-leading,#lv-training,#lv-teben,#lv-hay,#lv-wooddust):checked) {
+  border-color: var(--gold);
+  background: #FBF5E8 !important;
+}
+html body :is(#page-booking,#page-training,#page-livery,#page-lease) .note-box {
+  background: #FBF5E8;
+  border-color: #D8C69E;
+  border-radius: 16px;
+}
+html body :is(#page-booking,#page-training,#page-livery,#page-lease) .note-title {
+  color: var(--signature-gold-ink);
+  font-weight: 800;
+}
+html body :is(#page-booking,#page-training,#page-livery,#page-lease) .note-text {
+  line-height: 1.75;
+}
+html body :is(#page-booking,#page-training,#page-livery,#page-lease) label:has(> :is(#b-terms,#t-terms,#lv-terms,#le-terms)) {
+  border: 1px solid var(--signature-hairline);
+  border-radius: 14px !important;
+}
+html body :is(#bookBtn,#trainBtn,#liveryBtn,#leaseBtn) {
+  min-height: 52px;
+  background: linear-gradient(145deg,var(--navy),var(--signature-navy-deep)) !important;
+  color: #fff !important;
+  border: 1px solid var(--gold);
+  font-weight: 800;
+}
+html body :is(#page-booking,#page-training,#page-livery,#page-lease) .success-box {
+  background: #F1F8F3;
+  border-color: #A6CEB6;
+  border-radius: 20px;
+  box-shadow: var(--signature-shadow);
+}
+html body :is(#page-booking,#page-training,#page-livery,#page-lease) .success-title {
+  color: var(--green);
+  font-weight: 800;
+}
+html body :is(#page-booking,#page-training,#page-livery,#page-lease) .success-text {
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+html body :is(#page-booking,#page-training,#page-livery,#page-lease) .iban {
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+html body :is(#page-booking,#page-training,#page-livery,#page-lease) :is(button,a):focus-visible {
+  outline: 2px solid var(--signature-gold-ink) !important;
+  outline-offset: 3px;
+}
+@media (max-width:700px) {
+  html body :is(#page-booking,#page-training,#page-livery,#page-lease) .card { padding: 16px; }
+  html body :is(#page-booking,#page-training,#page-livery,#page-lease) .step { min-height: 88px; }
+  html body :is(#page-booking,#page-training,#page-livery,#page-lease) .form-group :is(input,select,textarea) { max-width: 100%; }
+}
+@media (max-width:380px) {
+  html body #page-training #sessionSlots>div>div:nth-child(2) { grid-template-columns: minmax(0,1fr) !important; }
+  html body #page-livery .card div:has(> #lv-type-full):has(> #lv-type-ac) { grid-template-columns: minmax(0,1fr) !important; }
+}
+
+/* Operations workspace: do not merge payment and booking statuses, nor the
+   date and session-status filters. Leave permission-controlled actions intact. */
+html body #page-bookings .card,
+html body #page-schedule .schedule-card-shell {
+  border: 1px solid var(--signature-hairline);
+  border-radius: 20px;
+  box-shadow: var(--signature-shadow);
+}
+html body #page-bookings .card-title { font-weight: 800; }
+html body #page-bookings #bookCount { color: var(--signature-gold-ink); font-variant-numeric: tabular-nums; }
+html body #page-bookings #bookTable .action-btn {
+  min-width: 44px;
+  min-height: 44px !important;
+}
+html body #page-bookings #bookTable .money-green { font-variant-numeric: tabular-nums; }
+html body #page-schedule .schedule-date-label { color: var(--ink); font-weight: 800; }
+html body #page-schedule :is(.schedule-nav-btn,.schedule-today-btn,.schedule-add-btn) { min-height: 44px !important; }
+html body #page-schedule .schedule-calendar-card {
+  border: 1px solid var(--signature-hairline);
+  border-radius: 16px;
+}
+@media (max-width:700px) {
+  html body #page-bookings #bookTable table.tc-table>tbody>tr {
+    border-color: var(--signature-hairline) !important;
+    border-inline-start: 3px solid var(--gold) !important;
+    border-radius: 16px;
+    box-shadow: 0 5px 16px rgba(30,43,74,.045) !important;
+  }
+  html body #page-bookings #bookTable table.tc-table .tc-actions .action-btn { min-height: 44px !important; }
+}
+
+/* Signature phase 4 — Finance & Reports.
+   Monetary calculations, semantic colours, permissions and print templates
+   remain unchanged. Scope to the onscreen financial workspace. */
+html body :is(#page-income,#page-expenses,#page-overdue,#page-receipts,#page-main-dashboard) .card {
+  border: 1px solid var(--signature-hairline);
+  border-radius: 20px;
+  box-shadow: var(--signature-shadow);
+}
+html body :is(#page-income,#page-expenses,#page-overdue,#page-receipts,#page-main-dashboard) .card-title {
+  font-weight: 800;
+  line-height: 1.6;
+}
+html body :is(#page-income,#page-expenses,#page-overdue,#page-receipts,#page-main-dashboard) .card-title .cce-ic { color: var(--signature-gold-ink); }
+html body :is(#page-income,#page-expenses,#page-overdue,#page-receipts) .tbl-wrap {
+  border-radius: 14px;
+}
+html body :is(#page-income,#page-expenses,#page-overdue,#page-receipts) table th {
+  font-weight: 800;
+  color: var(--ink-soft) !important;
+}
+html body :is(#page-income,#page-expenses,#page-overdue,#page-receipts) :is(.money-green,.money-red,.tc-amount) {
+  font-variant-numeric: tabular-nums;
+}
+html body :is(#page-income,#page-expenses,#page-overdue,#page-receipts) .action-btn {
+  min-width: 44px;
+  min-height: 44px !important;
+}
+html body #page-main-dashboard .dash-moves {
+  border-color: var(--signature-hairline);
+  border-radius: 18px;
+  box-shadow: var(--signature-shadow);
+}
+html body #page-main-dashboard .dash-move em { font-variant-numeric: tabular-nums; }
+html body #page-main-dashboard .bar-chart { border-block-end: 1px solid var(--signature-hairline); }
+html body #page-main-dashboard .bar { border-radius: 5px 5px 1px 1px; }
+html body #page-main-dashboard .overdue-banner { border-radius: 18px; }
+html body #page-reports .report-page-head {
+  background: radial-gradient(ellipse at 80% 0%,#35476B 0%,transparent 70%),
+    linear-gradient(145deg,var(--navy),var(--signature-navy-deep));
+  border-color: var(--gold);
+  box-shadow: var(--signature-shadow);
+}
+html body #page-reports .report-page-head h2 { color: #fff; font-weight: 800; }
+html body #page-reports .report-page-head p { color: #D8DFEC; }
+html body #page-reports .report-kicker { color: var(--signature-gold-light); letter-spacing: normal; }
+html body #page-reports .report-period-chip {
+  background: rgba(255,255,255,.08);
+  color: #fff;
+  border: 1px solid rgba(227,198,129,.55);
+}
+html body #page-reports .report-metric {
+  min-width: 0;
+  border-color: var(--signature-hairline);
+  border-radius: 18px;
+  box-shadow: var(--signature-shadow);
+}
+html body #page-reports .report-metric::after {
+  inset-inline-start: 0;
+  inset-inline-end: auto;
+}
+html body #page-reports .report-metric-icon {
+  background: var(--page);
+  border: 1px solid var(--signature-hairline);
+  color: var(--signature-gold-ink);
+}
+html body #page-reports .report-metric-copy strong { font-weight: 800; font-variant-numeric: tabular-nums; }
+html body #page-reports .report-metric-copy span { text-transform: none; letter-spacing: normal; }
+html body #page-reports .report-insight-strip {
+  background: linear-gradient(145deg,var(--navy),var(--signature-navy-deep));
+  border: 1px solid rgba(227,198,129,.55);
+}
+html body #page-reports .report-insight-strip span { color: var(--signature-gold-light); }
+html body #page-reports .report-list-card {
+  border-color: var(--signature-hairline);
+  border-radius: 18px;
+  box-shadow: var(--signature-shadow);
+}
+html body #page-reports .report-rank {
+  background: var(--page);
+  color: var(--signature-gold-ink);
+}
+html body #page-reports .report-rank-name { overflow-wrap: anywhere; }
+html body #page-reports .report-rank-value { font-variant-numeric: tabular-nums; }
+@media (max-width:700px) {
+  html body :is(#page-income,#page-expenses,#page-overdue,#page-receipts) table.tc-table>tbody>tr {
+    border-color: var(--signature-hairline) !important;
+    border-radius: 16px;
+    box-shadow: 0 5px 16px rgba(30,43,74,.045) !important;
+  }
+  html body :is(#page-income,#page-expenses,#page-overdue,#page-receipts) table.tc-table .tc-actions .action-btn { min-height: 44px !important; }
+}
+@media (max-width:380px) {
+  html body #page-reports .report-metrics { grid-template-columns: minmax(0,1fr) !important; }
+}
+
+/* Signature phase 5 — Show Office.
+   Scoring, timers, results order, course controls, broadcast mode and
+   role-based visibility are deliberately untouched. */
+html body :is(.show-office-hero,.show-office-page-head) {
+  background: radial-gradient(ellipse at 80% 0%,#35476B 0%,transparent 70%),
+    linear-gradient(145deg,var(--navy),var(--signature-navy-deep)) !important;
+  color: #fff !important;
+  border: 1px solid var(--gold) !important;
+  border-radius: 20px;
+  box-shadow: var(--signature-shadow) !important;
+}
+html body :is(.show-office-hero,.show-office-page-head) h2 { color: #fff !important; font-weight: 800; }
+html body :is(.show-office-hero,.show-office-page-head) p { color: #D8DFEC !important; opacity: 1; }
+html body .show-office-kicker { color: var(--signature-gold-light); letter-spacing: .08em; }
+html body :is(.so-stat,.so-competition-card,.so-class-card,.so-entry-card,.so-judge-score-card,.so-judge-start-list,.so-judge-standings) {
+  border-color: var(--signature-hairline);
+  border-radius: 18px;
+  box-shadow: var(--signature-shadow);
+}
+html body .so-stat strong { font-variant-numeric: tabular-nums; }
+html body .show-office-launch {
+  border-color: var(--signature-hairline) !important;
+  box-shadow: var(--signature-shadow) !important;
+}
+html body .show-office-launch>span {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--page);
+}
+html body .show-office-launch::before { inset-inline-start: 0; inset-inline-end: auto; }
+html body :is(.so-class-context,.so-entry-context,.so-judge-context) {
+  border-color: var(--signature-hairline);
+  border-radius: 16px;
+}
+html body .so-judge-summary {
+  border-color: var(--signature-hairline);
+  border-radius: 18px;
+}
+html body .so-judge-score-head h3 { font-weight: 800; overflow-wrap: anywhere; }
+html body .so-judge-score-fields input { font-variant-numeric: tabular-nums; }
+html body .so-judge-timer-display {
+  background: var(--navy);
+  color: #fff;
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+}
+html body .so-judge-timer-btn { min-height: 44px; }
+html body .so-judge-entry { min-height: 44px; }
+html body .so-judge-fence { border-radius: 14px; }
+html body .so-judge-result-row { font-variant-numeric: tabular-nums; }
+html body #page-show-office-results .so-live-board {
+  border-radius: 20px;
+  border: 1px solid var(--signature-hairline);
+  box-shadow: var(--signature-shadow);
+}
+html body #page-show-office-results .so-live-head {
+  background: linear-gradient(145deg,var(--navy),var(--signature-navy-deep));
+  border-block-end: 1px solid var(--gold);
+}
+html body #page-show-office-results .so-live-head h3 { color: #fff; font-weight: 800; }
+html body #page-show-office-results .so-live-kicker { color: var(--signature-gold-light); }
+html body #page-show-office-results .so-live-updated { color: #D8DFEC; }
+html body #page-show-office-results .so-live-row.is-leader {
+  background: #FBF5E8;
+  border-inline-start: 3px solid var(--gold);
+}
+html body #page-show-office-results :is(.so-live-place,.so-live-score) { font-variant-numeric: tabular-nums; }
+html body #page-show-office-results .so-live-competitor { min-width: 0; overflow-wrap: anywhere; }
+html body .so-course-shell { border: 1px solid var(--signature-hairline); }
+html body .so-course-head { border-block-end: 1px solid var(--gold); }
+html body .so-course-box { border-color: var(--signature-hairline); border-radius: 14px; }
+html body .so-course-box legend { color: var(--signature-gold-ink); }
+
+/* Signature phase 6 — Owner, Instructor and Staff portals.
+   Respect existing data scoping, access checks and editable field IDs. */
+html body :is(#ownerPortal,#staffPortal,#instrPortal) .welcome {
+  background: radial-gradient(ellipse at 80% 0%,#35476B 0%,transparent 70%),
+    linear-gradient(145deg,var(--navy),var(--signature-navy-deep)) !important;
+  color: #fff !important;
+  border: 1px solid var(--gold) !important;
+  border-radius: 20px;
+  box-shadow: var(--signature-shadow) !important;
+}
+html body :is(#ownerPortal,#staffPortal,#instrPortal) .welcome-name {
+  color: #fff !important;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+html body :is(#ownerPortal,#staffPortal,#instrPortal) .welcome-sub { color: #D8DFEC !important; }
+html body :is(#ownerPortal,#staffPortal,#instrPortal) .card,
+html body #ownerPortal .owner-horse-card {
+  border-color: var(--signature-hairline);
+  border-radius: 18px !important;
+  box-shadow: var(--signature-shadow);
+}
+html body #ownerPortal .owner-horse-header .horse-avatar,
+html body #instrPortal .instructor-session-avatar {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg,var(--navy),var(--signature-navy-deep));
+  color: var(--signature-gold-light);
+  border: 1px solid rgba(227,198,129,.55);
+  border-radius: 13px;
+  width: 38px;
+  height: 38px;
+}
+html body :is(#ownerPortal .horse-avatar,#instrPortal .instructor-session-avatar) .cce-ic {
+  color: inherit;
+  width: 23px;
+  height: 23px;
+}
+html body #ownerPortal .owner-horse-header .horse-name { font-weight: 800; overflow-wrap: anywhere; }
+html body #ownerPortal .info-item {
+  background: var(--page);
+  border: 1px solid var(--signature-hairline);
+  min-width: 0;
+}
+html body #ownerPortal .info-label { color: var(--signature-gold-ink); font-weight: 700; }
+html body #ownerPortal .info-value { font-weight: 700; overflow-wrap: anywhere; }
+html body #ownerPortal .owner-horse-header .edit-toggle { min-height: 44px !important; }
+html body #instrPortal .instructor-session-card {
+  border-color: var(--signature-hairline);
+  border-radius: 18px !important;
+  box-shadow: var(--signature-shadow);
+}
+html body #instrPortal .instructor-session-content { min-width: 0; overflow-wrap: anywhere; }
+html body #instrPortal .instructor-session-note { line-height: 1.6; overflow-wrap: anywhere; }
+html body #instrPortal .session-icon-btn { min-width: 44px; min-height: 44px; }
+html body #staffPortal .staff-care-row {
+  border-color: var(--signature-hairline);
+  border-radius: 16px;
+  box-shadow: 0 5px 16px rgba(30,43,74,.045);
+}
+html body #staffPortal .staff-care-name { font-weight: 800; overflow-wrap: anywhere; }
+html body #staffPortal .staff-care-meta { overflow-wrap: anywhere; }
+html body #staffPortal .staff-care-btn { min-height: 44px; }
+html body #page-instructors .instr-card { border-color: var(--signature-hairline) !important; box-shadow: var(--signature-shadow); }
+html body #page-instructors .instr-actions .action-btn { min-width: 44px; min-height: 44px; }
+html body #page-users :is(.member-admin-toolbar,.member-user-card,.member-role-card) {
+  border-color: var(--signature-hairline);
+  border-radius: 18px;
+  box-shadow: var(--signature-shadow);
+}
+html body #page-users .member-avatar {
+  background: var(--navy);
+  color: var(--signature-gold-light);
+}
+html body #page-users .member-user-actions button { min-height: 44px; }
+@media (max-width:700px) {
+  html body #instrPortal .instructor-session-actions { flex-wrap: wrap; }
+  html body #staffPortal .staff-care-row { flex-wrap: wrap; }
+  html body #ownerPortal .owner-horse-header { column-gap: 8px !important; }
+}
+@media (max-width:360px) {
+  html body #ownerPortal .owner-horse-header { grid-template-columns: 38px minmax(0,1fr) !important; }
+  html body #ownerPortal .owner-horse-header .edit-toggle { grid-column: 1/-1; }
+}
+
+/* Signature shared final polish: visible focus without exposing hidden
+   permission-controlled controls or touching native print styling. */
+@media screen {
+  html body :is(#page-income,#page-expenses,#page-overdue,#page-receipts,#page-reports,#page-show-office,#page-competitions,#page-show-office-classes,#page-show-office-entries,#page-show-office-judge,#page-show-office-results,#ownerPortal,#staffPortal,#instrPortal,#page-users) :is(button,a):focus-visible {
+    outline: 2px solid var(--signature-gold-ink) !important;
+    outline-offset: 2px;
+  }
+  html body :is(.show-office-hero,.show-office-page-head,.so-live-head) :is(button,a):focus-visible { outline-color: var(--signature-gold-light) !important; }
+}
+@media (prefers-reduced-motion:reduce) {
+  html body :is(.ph-tile,.ride-card,.pkg-card,.stable-horse-card,.show-office-launch) { transition: none !important; }
+  html body :is(.ph-tile,.ride-card,.pkg-card,.stable-horse-card,.show-office-launch):hover { transform: none !important; }
+}

@@ -1,0 +1,451 @@
+/* CCE StableOS — one look everywhere (v4.57.0).
+   Loaded last. Reads the tokens from theme.css only.
+   1. Every button is a pill (fully round ends), like the sub-tabs.
+   2. Segmented controls are a soft pill track with a gold pill for the choice.
+   3. Phone header: logo, page title, bell and a "more" menu.
+   4. Public pages (home, booking forms, lease) and member login use the
+      light theme: cream page, white cards, navy text, gold accents. */
+
+:root{
+  --pill:999px;
+  --gold-soft:color-mix(in srgb,var(--gold) 16%,var(--surface));
+  --gold-ink:#7A5A17;
+  --track:color-mix(in srgb,var(--line) 45%,var(--page));
+  --shadow-soft:0 6px 18px rgba(30,43,74,.07);
+}
+
+/* ───────────────────────── 1. Pill buttons ───────────────────────── */
+:root body button:where(:not(.nav-group-btn,.stable-horse-card,.so-recent-item,.so-judge-entry,.so-judge-fence,.health-alert,.mv-limb)),
+:root body .btn,:root body a.btn,
+:root body input[type=button],:root body input[type=submit],
+:root body .public-contact-btn,:root body .whatsapp-btn{
+  border-radius:var(--pill)!important;
+}
+:root body .health-stat-grid button{border-radius:18px!important}
+:root body .stable-horse-card{border-radius:18px!important}
+/* Calm, flat buttons: no lift or heavy shadow */
+:root body .btn,:root body .action-btn,:root body .login-btn{box-shadow:none!important}
+:root body .btn:hover,:root body .login-btn:hover{transform:none;filter:brightness(1.05)}
+/* Primary actions read gold; secondary navy; one consistent green for "add/confirm" */
+:root body .btn-amber{background:var(--gold)!important;color:var(--navy)!important}
+:root body .btn-navy{background:var(--navy)!important;color:#fff!important}
+
+/* ───────────────────────── 2. Segmented controls ───────────────────────── */
+:root body .schedule-segmented,:root body .schedule-status-filter,
+:root body .instructor-view-switch,:root body .instructor-status-switch,:root body .instructor-scope-switch,
+:root body .inner-tabs,:root body .member-admin-tabs{
+  display:flex!important;gap:4px!important;padding:4px!important;margin:0;
+  background:var(--track)!important;border:0!important;border-radius:var(--pill)!important;overflow-x:auto;scrollbar-width:none
+}
+:root body .inner-tabs{margin:0 0 14px!important}
+:root body .member-admin-tabs{width:max-content;max-width:100%}
+:root body .member-admin-tabs button{flex:0 0 auto!important;padding:0 16px!important}
+:root body .schedule-segmented::-webkit-scrollbar,:root body .schedule-status-filter::-webkit-scrollbar{display:none}
+:root body .schedule-segmented button,:root body .schedule-status-filter button,
+:root body .instructor-view-switch button,:root body .instructor-status-switch button,:root body .instructor-scope-switch button,
+:root body .inner-tab,:root body .member-admin-tabs button{
+  flex:1 1 0!important;min-width:0!important;width:auto!important;min-height:36px!important;height:36px;
+  padding:0 10px!important;border:0!important;border-radius:var(--pill)!important;
+  background:transparent!important;color:var(--muted)!important;box-shadow:none!important;
+  font:700 13px/1 'Cairo',system-ui,sans-serif!important;white-space:nowrap;cursor:pointer;
+  display:inline-flex!important;align-items:center;justify-content:center;gap:6px
+}
+:root body .inner-tab{flex:0 0 auto!important;padding:0 16px!important}
+:root body .schedule-segmented button.active,:root body .schedule-status-filter button.active,
+:root body .instructor-view-switch button.active,:root body .instructor-status-switch button.active,:root body .instructor-scope-switch button.active,
+:root body .inner-tab.active,:root body .member-admin-tabs button.active{
+  background:var(--gold)!important;color:var(--navy)!important;box-shadow:0 2px 6px rgba(201,162,76,.28)!important
+}
+/* Emoji calendar icons inside these controls are noise on phones */
+:root body .inner-tab>span[aria-hidden="true"]:not(.inner-tab-badge){display:none}
+
+/* Schedule toolbar: track, track, then [‹ label ›], then [Today][+ Add Session] */
+:root body .schedule-card-shell{padding:12px!important;border-radius:20px!important}
+:root body .schedule-toolbar,:root body .instructor-schedule-toolbar{display:flex!important;flex-wrap:wrap!important;align-items:center;gap:8px!important}
+:root body .schedule-toolbar>.schedule-segmented,:root body .schedule-toolbar>.schedule-status-filter,
+:root body .instructor-schedule-toolbar>.instructor-view-switch,:root body .instructor-schedule-toolbar>.instructor-status-switch,:root body .instructor-schedule-toolbar>.instructor-scope-switch{flex:1 1 100%!important;width:100%!important}
+:root body .schedule-nav-btn{
+  flex:0 0 38px!important;width:38px!important;height:38px!important;min-height:38px!important;padding:0!important;
+  display:inline-grid!important;place-items:center;border:1px solid var(--line)!important;background:var(--surface)!important;color:var(--ink)!important;font-size:20px!important;line-height:1!important
+}
+:root body .schedule-date-label{flex:1 1 0!important;min-width:0!important;text-align:center;font-size:14px!important;font-weight:800;color:var(--ink)}
+:root body .schedule-today-btn,:root body .schedule-add-btn{min-height:40px!important;height:40px;padding:0 18px!important;font:800 14px/1 'Cairo',system-ui,sans-serif!important}
+:root body .schedule-today-btn{flex:0 0 auto!important;background:var(--surface)!important;color:var(--gold-ink)!important;border:1px solid var(--gold)!important}
+:root body .schedule-add-btn{flex:1 1 auto!important;margin-inline-start:0!important;background:var(--navy)!important;color:#fff!important;border:0!important}
+/* Row 3: [‹  date label  ›]   Row 4: [+ Add Session][Today] */
+:root body :is(.schedule-toolbar,.instructor-schedule-toolbar)>.schedule-nav-btn,
+:root body :is(.schedule-toolbar,.instructor-schedule-toolbar)>.schedule-date-label{order:3}
+:root body :is(.schedule-toolbar,.instructor-schedule-toolbar)>.schedule-date-label{flex:1 1 calc(100% - 100px)!important}
+:root body :is(.schedule-toolbar,.instructor-schedule-toolbar)>.schedule-add-btn,
+:root body :is(.schedule-toolbar,.instructor-schedule-toolbar)>.schedule-today-btn{order:4}
+
+/* Dashboard period chips match */
+#page-main-dashboard .dash-period-card select{border-radius:var(--pill)!important}
+
+/* Small round icon buttons */
+:root body .modal-close,:root body #alertsPanel .alerts-panel-header button{border-radius:50%!important}
+
+/* ───────────────────────── 3. Header (all widths) ───────────────────────── */
+.cce-header-more{display:none!important}
+.cce-more-menu{
+  position:fixed;z-index:10050;min-width:210px;padding:6px;
+  background:var(--surface);border:1px solid var(--line);border-radius:18px;
+  box-shadow:0 18px 44px rgba(20,30,55,.18)
+}
+.cce-more-menu[hidden]{display:none}
+.cce-more-menu button{
+  width:100%;display:flex;align-items:center;gap:10px;padding:11px 14px;border:0;background:transparent;
+  color:var(--ink);font:700 14px/1.2 'Cairo',system-ui,sans-serif;text-align:start;cursor:pointer
+}
+.cce-more-menu button:hover,.cce-more-menu button:focus-visible{background:var(--page);outline:none}
+.cce-more-menu button.danger{color:var(--red)}
+.cce-more-ic{width:20px;height:20px;display:inline-grid;place-items:center;flex:0 0 20px}
+.cce-more-ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* Same header on every width (v4.57.1): light bar, logo, group over page title, bell + "⋯" */
+html body.member-authenticated #globalHeader.cce-workspace-header{
+  background:var(--page)!important;background-color:var(--page)!important;background-image:none!important;color:var(--ink)!important;
+  box-shadow:none!important;border:0!important;border-bottom:1px solid var(--line)!important;
+  display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"brand actions"!important;align-items:center!important;
+  min-height:0!important;padding-top:calc(env(safe-area-inset-top,0px) + 10px)!important;padding-left:clamp(16px,3vw,30px)!important;padding-right:clamp(16px,3vw,30px)!important
+}
+html body.member-authenticated #globalHeader .cce-header-brand{
+  grid-area:brand!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;
+  display:flex!important;flex-direction:row-reverse!important;justify-content:flex-end!important;align-items:center!important;min-width:0!important;width:auto!important
+}
+html body.member-authenticated #globalHeader .cce-header-brand img{filter:none!important}
+html body.member-authenticated #globalHeader .cce-header-actions{grid-area:actions!important;width:auto!important;justify-content:flex-end!important}
+html body.member-authenticated #globalHeader .cce-header-action-label,
+html body.member-authenticated #globalHeader .cce-header-sync{display:none!important}
+html body.member-authenticated #globalHeader .cce-header-action{padding:0!important}
+html body.member-authenticated #globalHeader .cce-header-user{
+  min-height:40px!important;border-radius:var(--pill)!important;background:var(--surface)!important;border:1px solid var(--line)!important;padding:4px 16px!important
+}
+@media (max-width:700px){html body.member-authenticated #globalHeader .cce-header-user{display:none!important}}
+  html body.member-authenticated #globalHeader.cce-workspace-header{gap:10px!important;padding-bottom:10px!important}
+  /* Only the bell and "more" stay in the bar */
+  html body.member-authenticated #globalHeader #langBtn,
+  html body.member-authenticated #globalHeader #refreshBtn,
+  html body.member-authenticated #globalHeader #backupBtn,
+  html body.member-authenticated #globalHeader #backBtn,
+  html body.member-authenticated #globalHeader #logoutAdminBtn,
+  html body.member-authenticated #globalHeader #logoutOwnerBtn{display:none!important}
+  html body.member-authenticated #globalHeader .cce-header-more{display:inline-flex!important}
+  html body.member-authenticated #globalHeader .cce-header-action,
+  html body.member-authenticated #globalHeader .cce-header-bell{
+    flex:0 0 40px!important;width:40px!important;min-width:40px!important;max-width:40px!important;height:40px!important;min-height:40px!important;
+    border-radius:50%!important;background:var(--surface)!important;border:1px solid var(--line)!important;color:var(--ink)!important
+  }
+  html body.member-authenticated #globalHeader .cce-header-action-icon,
+  html body.member-authenticated #globalHeader .cce-header-action-icon svg{width:20px!important;height:20px!important}
+  html body.member-authenticated #globalHeader .cce-header-actions{gap:8px!important}
+  /* Logo + two lines: club name small, page title large */
+  html body.member-authenticated #globalHeader .cce-header-brand{gap:10px!important}
+  html body.member-authenticated #globalHeader .cce-header-brand img{width:40px!important;height:40px!important;border-radius:12px}
+  /* The logo names the club; the group becomes a small gold line */
+  html body.member-authenticated #globalHeader .cce-header-brand .header-title{display:none!important}
+  html body.member-authenticated #globalHeader .cce-header-brand .header-sub .hs-grp{
+    display:block;font-size:11px;font-weight:700;color:var(--gold-ink);line-height:1.3;letter-spacing:.2px
+  }
+  html body.member-authenticated #globalHeader .cce-header-brand .header-sub .hs-sep{display:none}
+  html body.member-authenticated #globalHeader .cce-header-brand .header-sub .hs-page{display:block;overflow:hidden;text-overflow:ellipsis}
+  html body.member-authenticated #globalHeader .cce-header-brand .header-sub{
+    margin-top:1px!important;font-size:18px!important;font-weight:800!important;color:var(--ink)!important;line-height:1.25!important;
+    white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important
+  }
+  html body.member-authenticated #globalHeader .alert-bell-badge{top:-4px!important;right:-4px!important}
+
+/* ───────────────────────── 4. Public pages: light theme ───────────────────────── */
+.cce-top-tint{background-color:var(--page)!important}
+
+/* Home navbar */
+:root body .public-home{background:var(--page)}
+:root body .public-nav{
+  background:color-mix(in srgb,var(--page) 94%,transparent)!important;color:var(--ink)!important;
+  border-bottom:1px solid var(--line)!important;box-shadow:none!important;
+  -webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px)
+}
+:root body .public-brand strong{color:var(--ink)!important}
+:root body .public-brand small{color:var(--gold-ink)!important}
+:root body .public-brand img{background:transparent!important;padding:0!important;border-radius:12px!important;box-shadow:none!important}
+:root body .public-nav-button{
+  min-height:38px;padding:0 16px!important;border:1px solid var(--line)!important;background:var(--surface)!important;
+  color:var(--ink)!important;font-weight:800!important;box-shadow:none!important
+}
+:root body .public-nav-button.primary{background:var(--gold)!important;border-color:var(--gold)!important;color:var(--navy)!important}
+
+/* Hero */
+:root body .public-hero{
+  background:
+    radial-gradient(circle at 50% 0%,color-mix(in srgb,var(--gold) 22%,transparent),transparent 60%),
+    var(--page)!important;
+  color:var(--ink)!important
+}
+:root body .public-hero::after{display:none!important}
+:root body .public-hero-logo img{filter:none!important}
+:root body .public-hero h1{color:var(--navy)!important;letter-spacing:-.4px}
+:root body .public-hero h1 span{color:var(--gold-ink)!important}
+:root body .public-hero p{color:var(--muted)!important}
+:root body .public-hero-button{border-color:var(--line)!important;color:var(--ink)!important;background:var(--surface)!important}
+:root body .public-hero-button.primary{background:var(--gold)!important;border-color:var(--gold)!important;color:var(--navy)!important;box-shadow:none!important}
+:root body .public-main{margin-top:0!important}
+
+/* Service cards */
+:root body .public-service-card{border:1px solid var(--line)!important;border-radius:22px!important;box-shadow:var(--shadow-soft)!important}
+:root body .public-service-card:hover{transform:none;border-color:var(--gold)!important}
+:root body .public-service-icon{background:var(--gold-soft)!important;border-radius:16px!important}
+:root body .public-service-price strong{color:var(--gold-ink)!important}
+:root body .public-service-cta{min-height:46px;background:var(--navy)!important;color:#fff!important;font-weight:800!important}
+:root body .public-service-card.featured .public-service-cta{background:var(--gold)!important;color:var(--navy)!important}
+:root body .public-service-details summary{color:var(--gold-ink)!important}
+:root body .public-service-detail-row{background:var(--page)!important;border-radius:12px!important}
+
+/* "Why choose us" block: white card instead of a navy slab */
+:root body .public-benefits{background:var(--surface)!important;color:var(--ink)!important;border:1px solid var(--line);box-shadow:var(--shadow-soft)}
+:root body .public-benefits h2{color:var(--navy)!important}
+:root body .public-benefit{background:var(--page)!important;border:1px solid var(--line)!important;border-radius:18px!important}
+:root body .public-benefit strong{color:var(--ink)!important}
+:root body .public-benefit small{color:var(--muted)!important}
+:root body .public-contact-line{border-radius:16px!important}
+:root body .public-contact-btn.primary{background:var(--green)!important;border-color:var(--green)!important}
+
+/* Booking / training / livery / lease pages: light header + light hero */
+:root body .service-header,
+:root body .service-header.cce-header{
+  background:color-mix(in srgb,var(--page) 94%,transparent)!important;background-image:none!important;
+  color:var(--ink)!important;border-bottom:1px solid var(--line)!important;box-shadow:none!important
+}
+:root body .service-header .cce-header-brand,:root body .service-header .header-brand{background:transparent!important;border:0!important}
+:root body .service-header .header-brand img,:root body .service-header .cce-header-brand img{filter:none!important}
+:root body .service-header .header-title{color:var(--ink)!important}
+:root body .service-header .header-sub{color:var(--gold-ink)!important}
+:root body .service-header .cce-header-action,:root body .service-header .home-btn{
+  width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;padding:0!important;
+  border-radius:50%!important;background:var(--surface)!important;border:1px solid var(--line)!important;color:var(--ink)!important
+}
+:root body .hero,:root body .service-hero{
+  background:radial-gradient(circle at 50% 0%,color-mix(in srgb,var(--gold) 18%,transparent),transparent 65%),var(--page)!important;
+  color:var(--ink)!important
+}
+:root body .hero-title{color:var(--navy)!important}
+:root body .hero-sub{color:var(--gold-ink)!important}
+:root body .hero-icon{
+  display:inline-grid;place-items:center;width:72px;height:72px;margin:0 auto 12px!important;border-radius:22px;
+  background:var(--surface);border:1px solid var(--line);font-size:34px!important;box-shadow:var(--shadow-soft)
+}
+@media (display-mode: standalone) and (max-width:700px){
+  :root body .public-nav,:root body .service-header{background-color:var(--page)!important}
+}
+/* The lease page has its own header like the other forms */
+body.page-lease #globalHeader{display:none!important}
+
+/* ───────────────────────── 5. Member login ───────────────────────── */
+body.page-admin #globalHeader.cce-workspace-header,
+body.page-admin #globalHeader{
+  background:var(--page)!important;background-image:none!important;color:var(--ink)!important;box-shadow:none!important;
+  border-bottom:1px solid var(--line)!important;
+  display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;
+  padding:calc(env(safe-area-inset-top,0px) + 10px) 16px 10px!important;gap:10px!important;min-height:0!important
+}
+body.page-admin #globalHeader .cce-header-brand{
+  order:1;background:transparent!important;border:0!important;padding:0!important;width:auto!important;
+  display:flex!important;flex-direction:row-reverse!important;align-items:center!important;gap:10px!important
+}
+body.page-admin #globalHeader .cce-header-brand img{filter:none!important;width:40px!important;height:40px!important}
+body.page-admin #globalHeader .header-title{color:var(--ink)!important;font-size:15px!important}
+body.page-admin #globalHeader .header-sub{color:var(--gold-ink)!important;font-size:11px!important}
+body.page-admin #globalHeader .cce-header-actions{order:2;width:auto!important;flex:0 0 auto!important}
+body.page-admin #globalHeader .cce-header-action{
+  width:40px!important;min-width:40px!important;max-width:40px!important;height:40px!important;min-height:40px!important;padding:0!important;
+  border-radius:50%!important;background:var(--surface)!important;border:1px solid var(--line)!important;color:var(--ink)!important
+}
+:root body #page-admin .login-wrap{
+  background:radial-gradient(circle at 50% 0%,color-mix(in srgb,var(--gold) 18%,transparent),transparent 60%),var(--page)!important;
+  min-height:calc(100svh - 64px)!important;align-content:start;padding-top:min(14vh,90px)!important
+}
+:root body #page-admin .login-wrap::before,:root body #page-admin .login-wrap::after{display:none!important}
+:root body #page-admin .login-box{border:1px solid var(--line)!important;box-shadow:0 18px 40px rgba(30,43,74,.08)!important;border-radius:26px!important}
+:root body #page-admin .login-icon{background:var(--gold-soft)!important;border:0!important;box-shadow:none!important;border-radius:20px!important}
+:root body #page-admin .login-title{color:var(--navy)!important}
+:root body #page-admin .inp{border-radius:var(--pill)!important;text-align:center}
+:root body #page-admin .login-btn{min-height:50px!important;background:var(--navy)!important;color:#fff!important;font-size:16px!important}
+
+/* ───────────────────────── 6. Inner pages ───────────────────────── */
+/* Horse Health intro: light card like the rest */
+:root body .stable-health-head{
+  background:radial-gradient(circle at 100% 0%,color-mix(in srgb,var(--gold) 20%,transparent),transparent 55%),var(--surface)!important;
+  color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:var(--shadow-soft)!important
+}
+:root body .stable-health-head h1,:root body .stable-health-head h2{color:var(--navy)!important}
+:root body .stable-health-head p{color:var(--muted)!important}
+:root body .stable-health-head .btn{background:var(--gold)!important;color:var(--navy)!important}
+:root body .stable-kicker{color:var(--gold-ink)!important}
+/* Owner portal welcome and Show Office intro: light cards */
+:root body .welcome,:root body .show-office-hero,:root body .show-office-page-head{
+  background:radial-gradient(circle at 100% 0%,color-mix(in srgb,var(--gold) 20%,transparent),transparent 55%),var(--surface)!important;
+  color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:var(--shadow-soft)!important
+}
+:root body .welcome *:not(button),:root body .show-office-hero h1,:root body .show-office-hero h2,:root body .show-office-page-head h1,:root body .show-office-page-head h2{color:var(--navy)}
+:root body .welcome-sub,:root body .show-office-hero p,:root body .show-office-page-head p{color:var(--muted)!important}
+/* Club name wraps on two short lines instead of being cut on phones */
+@media (max-width:480px){
+  :root body .public-brand strong{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;font-size:12.5px!important;line-height:1.25!important;max-width:120px}
+}
+/* Status filters: each pill fits its word (e.g. "Scheduled", "Cancelled") */
+:root body .schedule-status-filter button,:root body .instructor-status-switch button{flex:1 0 auto!important;padding:0 8px!important;font-size:12px!important}
+:root body .schedule-status-filter,:root body .instructor-status-switch{gap:0!important;padding:3px!important}
+
+/* ───────────────────────── 7. Computer widths ───────────────────────── */
+@media (min-width:701px){
+  /* Section row and sub-tabs: the same pills as the phone */
+  html body.member-authenticated .dash-nav-wrap{background:var(--page)!important;border-bottom:1px solid var(--line)!important;box-shadow:none!important;padding:8px clamp(16px,3vw,30px)!important}
+  html body.member-authenticated #dashGroupNav.nav-groups{display:flex!important;gap:6px!important;background:transparent!important;border:0!important;padding:0!important;margin:0 0 6px!important;box-shadow:none!important}
+  html body.member-authenticated #dashGroupNav .nav-group-btn{
+    min-height:38px!important;padding:0 16px!important;border:1px solid var(--line)!important;background:var(--surface)!important;color:var(--ink)!important;
+    box-shadow:none!important;transform:none!important;font:700 14px/1 'Cairo',system-ui,sans-serif!important;border-radius:var(--pill)!important;display:inline-flex!important;align-items:center;gap:6px
+  }
+  html body.member-authenticated #dashGroupNav .nav-group-btn.active{background:var(--navy)!important;border-color:var(--navy)!important;color:#fff!important}
+  html body.member-authenticated .nav-subtabs{display:flex!important;gap:6px!important;background:transparent!important;border:0!important;padding:0!important;margin:0!important;box-shadow:none!important}
+  html body.member-authenticated .nav-subtabs .nav-btn{
+    min-height:34px!important;padding:0 16px!important;border:0!important;background:transparent!important;color:var(--muted)!important;box-shadow:none!important;
+    font:700 14px/1 'Cairo',system-ui,sans-serif!important;border-radius:var(--pill)!important
+  }
+  html body.member-authenticated .nav-subtabs .nav-btn.active{background:var(--gold)!important;color:var(--navy)!important}
+  html body.member-authenticated .nav-subtabs .nv-ic{display:none}
+
+  /* Schedule toolbar on one or two rows instead of full-width bars */
+  :root body .schedule-toolbar>.schedule-segmented,:root body .schedule-toolbar>.schedule-status-filter,
+  :root body .instructor-schedule-toolbar>.instructor-view-switch,:root body .instructor-schedule-toolbar>.instructor-status-switch,:root body .instructor-schedule-toolbar>.instructor-scope-switch{flex:0 0 auto!important;width:auto!important}
+  :root body .schedule-segmented button,:root body .schedule-status-filter button,
+  :root body .instructor-view-switch button,:root body .instructor-status-switch button,:root body .instructor-scope-switch button{flex:0 0 auto!important;padding:0 16px!important}
+  :root body :is(.schedule-toolbar,.instructor-schedule-toolbar)>.schedule-date-label{flex:1 1 auto!important;min-width:200px!important}
+  :root body :is(.schedule-toolbar,.instructor-schedule-toolbar)>.schedule-add-btn{flex:0 0 auto!important}
+}
+
+/* Login page: the Home button is a round icon on every width */
+body.page-admin #globalHeader .cce-header-action-label{display:none!important}
+body.page-admin #globalHeader .cce-header-sync,body.page-admin #globalHeader .cce-header-user{display:none!important}
+/* Brand sits at the start of the bar on every width */
+html body.member-authenticated #globalHeader .cce-header-brand{justify-self:stretch!important;width:100%!important;direction:ltr!important;flex-direction:row!important;justify-content:flex-start!important}
+html body.member-authenticated #globalHeader .cce-header-brand img{order:-1}
+html body.member-authenticated #globalHeader .cce-header-brand>div{text-align:left!important}
+/* The schedule toolbar reads in the page's language direction */
+html[dir="ltr"] :root body .schedule-toolbar,html[dir="ltr"] body .schedule-toolbar,html[dir="ltr"] body .instructor-schedule-toolbar{direction:ltr}
+html[dir="rtl"] body .schedule-toolbar,html[dir="rtl"] body .instructor-schedule-toolbar{direction:rtl}
+
+/* ───────────────────────── 8. Steady screen on iPhone (v4.57.1) ─────────────────────────
+   Header and tab row stay put together while the page scrolls, and dragging past the
+   edges no longer pulls the whole app (rubber-band) or slides it sideways. */
+html,body{overscroll-behavior:none}
+html,body{overflow-x:clip}
+.nav-subtabs,.inner-tabs,.schedule-status-filter,.schedule-segmented,.member-admin-tabs,.table-wrap,.tbl-wrap{overscroll-behavior-x:contain}
+@media (max-width:700px){
+  html body.member-authenticated #globalHeader.cce-workspace-header{position:sticky!important;top:0!important;z-index:3000!important}
+  html body.member-authenticated .dash-nav-wrap{position:sticky!important;top:var(--cce-header-h,0px)!important;z-index:2990!important}
+}
+
+/* ───────────────────────── 9. Cards (v4.57.2) ───────────────────────── */
+/* Show Office shortcuts look like the number cards: white, rounded, accent bar */
+:root body .show-office-launch{
+  position:relative;display:flex!important;flex-direction:column;align-items:flex-start!important;justify-content:flex-start!important;gap:4px;
+  min-height:120px!important;padding:18px 20px 18px 24px!important;text-align:start!important;
+  background:var(--surface)!important;border:1px solid var(--line)!important;border-radius:20px!important;
+  box-shadow:var(--shadow-soft)!important;color:var(--ink)!important;overflow:hidden;cursor:pointer;transform:none!important
+}
+:root body .show-office-launch::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--launch-accent,var(--gold))}
+:root body .show-office-launch:nth-child(5n+2){--launch-accent:var(--green)}
+:root body .show-office-launch:nth-child(5n+3){--launch-accent:#3E68A8}
+:root body .show-office-launch:nth-child(5n+4){--launch-accent:var(--navy)}
+:root body .show-office-launch:nth-child(5n+5){--launch-accent:#B8862E}
+:root body .show-office-launch:hover{border-color:var(--gold)!important}
+:root body .show-office-launch span{font-size:22px;line-height:1;margin-bottom:6px}
+:root body .show-office-launch strong{font-size:15px;font-weight:800;color:var(--ink)}
+:root body .show-office-launch small{font-size:12.5px;color:var(--muted);line-height:1.5}
+
+/* Session cards: time | title + people | tags */
+:root body .schedule-calendar-card{padding:14px!important}
+html[dir="ltr"] body .schedule-calendar{direction:ltr}
+html[dir="rtl"] body .schedule-calendar{direction:rtl}
+.sess-day{display:flex;align-items:center;gap:8px;margin:18px 2px 8px;font-size:13px;font-weight:800;color:var(--muted)}
+.sess-day::after{content:"";flex:1;height:1px;background:var(--line)}
+.sess-day.is-today{color:var(--green)}
+.schedule-calendar>.sess-day:first-child,.schedule-calendar>div:first-child>.sess-day{margin-top:2px}
+.sess-card{
+  position:relative;display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:14px;
+  margin:0 0 10px;padding:14px 16px 14px 18px;background:var(--surface);border:1px solid var(--line);border-radius:18px;
+  box-shadow:0 2px 8px rgba(30,43,74,.04);cursor:pointer;overflow:hidden;transition:border-color .15s ease
+}
+.sess-card::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--sess-accent,var(--gold))}
+html[dir="rtl"] .sess-card::before{inset:0 0 0 auto}
+html[dir="rtl"] .sess-card{padding:14px 18px 14px 16px}
+.sess-card:hover{border-color:var(--gold)}
+.sess-card.sess-done,.sess-card.sess-cancelled{opacity:.78}
+.sess-time{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:52px;border-radius:14px;background:var(--page);direction:ltr}
+.sess-time strong{font-size:16px;font-weight:800;color:var(--ink);line-height:1.1}
+.sess-time small{font-size:11.5px;color:var(--muted);line-height:1.2}
+.sess-body{min-width:0}
+.sess-title{font-size:15.5px;font-weight:800;color:var(--ink);line-height:1.3}
+.sess-people{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:4px;font-size:13px;color:var(--muted)}
+.sess-chip{white-space:nowrap}
+.sess-notes{margin-top:8px;padding:8px 10px;border-radius:12px;background:var(--gold-soft);font-size:12.5px;color:var(--ink)}
+.sess-tags{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;max-width:260px}
+.sess-tag{padding:3px 10px;border-radius:var(--pill);background:color-mix(in srgb,#E8EEF9 80%,var(--surface));color:var(--ink);font-size:11.5px;font-weight:700;white-space:nowrap}
+.sess-scheduled .sess-tag-status{background:color-mix(in srgb,var(--gold) 20%,var(--surface));color:var(--gold-ink)}
+.sess-pending .sess-tag-status{background:#FFF1DB;color:#9A5B00}
+.sess-done .sess-tag-status{background:#E5F3EB;color:var(--green)}
+.sess-cancelled .sess-tag-status{background:#FBE7E4;color:var(--red)}
+@media (max-width:700px){
+  :root body .schedule-calendar-card{padding:12px!important}
+  .sess-card{grid-template-columns:56px minmax(0,1fr);grid-template-areas:"time body" "time tags";gap:6px 12px;padding:12px 12px 12px 16px}
+  html[dir="rtl"] .sess-card{padding:12px 16px 12px 12px}
+  .sess-time{grid-area:time;align-self:stretch}
+  .sess-body{grid-area:body}
+  .sess-tags{grid-area:tags;justify-content:flex-start;max-width:none}
+}
+.sess-card,.sess-day{text-align:start}
+@media (max-width:700px){.sess-time{align-self:start!important;min-height:52px}}
+
+/* ───────────────────────── 10. General tidy-up (v4.57.2) ───────────────────────── */
+/* Cards read in the page language: English left-to-right, Arabic right-to-left */
+html[dir="ltr"] body .card,html[dir="ltr"] body .note-box,html[dir="ltr"] body .success-box{direction:ltr;text-align:start}
+html[dir="ltr"] body #page-admin .login-box{text-align:center}
+/* Search boxes and filters: pill fields */
+:root body .search-bar input,:root body .search-bar select{border-radius:var(--pill)!important;min-height:44px!important;padding:0 16px!important}
+@media (min-width:701px){
+  /* Search + filters on one line */
+  html body.member-authenticated .search-bar{display:flex!important;flex-wrap:nowrap!important;gap:10px!important}
+  html body.member-authenticated .search-bar input{flex:1 1 auto!important;width:auto!important;min-width:0!important}
+  html body.member-authenticated .search-bar select{flex:0 0 220px!important;width:220px!important;max-width:220px!important}
+  /* Dashboard period: one row of pills */
+  #page-main-dashboard .dash-period-card select{flex:0 0 200px!important;width:200px!important;height:40px!important;min-height:40px!important;padding:0 16px!important}
+  #page-main-dashboard .dash-period-card>div{flex-wrap:nowrap!important}
+}
+/* Users / Roles switch fits both words */
+:root body .member-admin-tabs{display:inline-flex!important;width:auto!important;max-width:100%}
+:root body .member-admin-tabs button{white-space:nowrap}
+:root body .member-admin-tabs button{flex:0 0 auto!important;padding:0 18px!important}
+html[dir="ltr"] body .search-bar input,html[dir="ltr"] body .search-bar select{direction:ltr;text-align:left}
+
+/* ───────────────────────── 11. v4.57.3 ───────────────────────── */
+/* Pop-ups sit above the sticky header and tabs, and the page behind them stays still */
+:root body .modal-overlay{z-index:5000!important;overscroll-behavior:contain}
+:root body .so-course-overlay.is-open{z-index:5100!important}
+:root body .loading-overlay{z-index:5200!important}
+:root body .modal{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+html:has(#modalOverlay:not(.hidden)),html:has(#modalOverlay:not(.hidden)) body{overflow:hidden!important}
+
+/* Status badges and the status picker on booking cards: small pills, coloured by status */
+:root body .badge{border-radius:var(--pill)!important;padding:4px 12px!important;font-weight:700;line-height:1.4}
+:root body select.badge-select{
+  -webkit-appearance:none;appearance:none;width:auto!important;min-width:0!important;min-height:32px!important;height:32px!important;
+  padding:0 30px 0 14px!important;border-radius:var(--pill)!important;font:700 13px/32px 'Cairo',system-ui,sans-serif!important;
+  border:1px solid transparent!important;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%236E7689' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E")!important;
+  background-repeat:no-repeat!important;background-position:right 12px center!important
+}
+html[dir="rtl"] :root body select.badge-select,html[dir="rtl"] body select.badge-select{padding:0 14px 0 30px!important;background-position:left 12px center!important}
+:root body select.badge-select.badge-green{background-color:color-mix(in srgb,var(--green) 13%,var(--surface))!important;color:var(--green)!important;border-color:color-mix(in srgb,var(--green) 25%,transparent)!important}
+:root body select.badge-select.badge-red{background-color:color-mix(in srgb,var(--red) 12%,var(--surface))!important;color:var(--red)!important;border-color:color-mix(in srgb,var(--red) 25%,transparent)!important}
+:root body select.badge-select.badge-amber{background-color:color-mix(in srgb,var(--gold) 18%,var(--surface))!important;color:var(--gold-ink)!important;border-color:color-mix(in srgb,var(--gold) 35%,transparent)!important}
+/* v4.58.0: one sub-tab is no choice, so the row is hidden and the inner tabs move up */
+html body #dashSubNav.nav-subtabs.sub-single,html body.member-authenticated #dashSubNav.nav-subtabs.sub-single{display:none!important}
