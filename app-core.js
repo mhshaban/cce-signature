@@ -27,9 +27,10 @@ const CCE_I18N={
     publicBrandSub:'Equestrian Club · Bahrain',
     publicMemberLogin:'🔐 Member Login',publicMemberLoginShort:'Member Login',
     publicHeroBadge:'🐎 Equestrian experiences in Bahrain',
-    publicHeroTitle:'<span class="ph-thin">Where your journey</span>with <em>horses</em> begins',
-    publicHeroDescription:'Riding lessons, family rides and full livery for your horse. Book in a minute, no account needed.',
-    publicBrandName:'Country Club Equestrian',publicLogin:'Login',publicBrandAlt:'نادي الريف للفروسية',publicBookNow:'Book now',publicContactUs:'Contact us',publicCurrency:'BD',publicFrom:'from',
+    publicHeroTitle:'An exceptional equestrian experience',
+    sigTraining:'Training',sigRides:'Rides',sigLivery:'Livery',sigFrom:'from',sigMonthly:'monthly',sigPhotoNote:'Illustrative preview images, not actual club photographs.',
+    publicHeroDescription:'Passion for horses. Excellence in every detail.',
+    publicBrandName:'Country Club Equestrian',publicLogin:'Login',publicBrandAlt:'نادي الريف للفروسية',publicBookNow:'Book your experience',publicContactUs:'Contact us',publicCurrency:'BD',publicFrom:'from',
     publicFactTours:'Rides from',publicFactLesson:'Per lesson',publicFactLivery:'Monthly livery',
     publicChooseExperience:'Choose your experience',publicMostPopular:'Most popular',publicLeaseTagShort:'A horse just for you, price by agreement',
     publicStep1Title:'Pick a service',publicStep1Text:'Lessons, rides, livery or lease',publicStep2Title:'Choose date and package',publicStep2Text:'Morning or evening',publicStep3Title:'Send your request',publicStep3Text:'No account needed, we confirm your booking',
@@ -80,9 +81,10 @@ const CCE_I18N={
     publicBrandSub:'نادي الريف للفروسية',
     publicMemberLogin:'🔐 دخول الأعضاء',publicMemberLoginShort:'دخول الأعضاء',
     publicHeroBadge:'🐎 تجارب فروسية في البحرين',
-    publicHeroTitle:'<span class="ph-thin">حيث تبدأ</span>علاقتك <em>بالخيل</em>',
-    publicHeroDescription:'دروس ركوب، جولات عائلية، وإيواء متكامل لخيلك. احجز في دقيقة وبدون إنشاء حساب.',
-    publicBrandName:'نادي الريف للفروسية',publicLogin:'دخول',publicBrandAlt:'Country Club Equestrian',publicBookNow:'احجز الآن',publicContactUs:'تواصل معنا',publicCurrency:'د.ب',publicFrom:'من',
+    publicHeroTitle:'تجربة فروسية استثنائية',
+    sigTraining:'التدريب',sigRides:'الجولات',sigLivery:'الإيواء',sigFrom:'ابتداءً من',sigMonthly:'شهريًا',sigPhotoNote:'صور توضيحية مؤقتة — وليست صور النادي الفعلية.',
+    publicHeroDescription:'الشغف بالفروسية. التميز في كل التفاصيل.',
+    publicBrandName:'نادي الريف للفروسية',publicLogin:'دخول',publicBrandAlt:'Country Club Equestrian',publicBookNow:'احجز تجربتك',publicContactUs:'تواصل معنا',publicCurrency:'د.ب',publicFrom:'من',
     publicFactTours:'تبدأ الجولات',publicFactLesson:'الحصة التدريبية',publicFactLivery:'الإيواء الشهري',
     publicChooseExperience:'اختر تجربتك',publicMostPopular:'الأكثر طلبًا',publicLeaseTagShort:'حصان مخصص لك، السعر حسب الاتفاق',
     publicStep1Title:'اختر الخدمة',publicStep1Text:'تدريب، جولة، إيواء، أو إيجار',publicStep2Title:'حدد الموعد والباقة',publicStep2Text:'صباحي أو مسائي',publicStep3Title:'أرسل الطلب',publicStep3Text:'بدون إنشاء حساب، ونؤكد لك الحجز',
@@ -1057,6 +1059,7 @@ function buildDash(){
   const eM={};expRows.forEach(r=>{const c=normalizeActivityCategory(r.category);eM[c]=(eM[c]||0)+calcPaidExpenseAmount(r);});
   document.getElementById('expPie').innerHTML='<div class="pie-legend">'+Object.entries(eM).sort(([,a],[,b])=>b-a).slice(0,7).map(([k,v],i)=>`<div class="pie-legend-item"><div class="pie-dot" style="background:${PC[i%8]}"></div><span>${esc(k)}</span><span style="margin-left:auto;font-weight:700;color:${PC[i%8]}">${BD(v)}</span></div>`).join('')+'</div>';
   document.getElementById('recentInc').innerHTML=recentFinancialActivityHTML(incRows,expRows,10);
+  if(typeof window.renderSignatureDashboard==='function')window.renderSignatureDashboard();
 }
 
 // Summary card at the top of the Finance dashboard: net profit first,

@@ -5,13 +5,13 @@ const memory=()=>{const data=new Map();return Object.freeze({getItem:k=>data.has
 window.CCEPreviewStorage=Object.freeze({local:memory(),session:memory()});
 const date=(offset=0)=>{const d=new Date();d.setDate(d.getDate()+offset);return d.toISOString().slice(0,10)};
 const horses=[
-{id:1,horse_name:'Sultan',owner:'Demo Owner A',stable_no:'01',status:'Available',breed:'Thoroughbred',farrier_date:date(-18),deworm_date:date(-42),vaccine_date:date(-78)},
+{id:1,horse_name:'Royal Champion',owner:'Demo Owner A',stable_no:'01',status:'Available',breed:'Thoroughbred',sex:'Stallion',birth_date:date(-2922),farrier_date:date(-18),deworm_date:date(-42),vaccine_date:date(-78)},
 {id:2,horse_name:'Noor',owner:'Demo Owner B',stable_no:'02',status:'Available',breed:'Arabian',farrier_date:date(-25),deworm_date:date(-80),vaccine_date:date(-25)},
 {id:3,horse_name:'Majd',owner:'Demo Owner A',stable_no:'03',status:'Available',breed:'Warmblood',farrier_date:date(-35)},
 {id:4,horse_name:'Reem',owner:'Demo Owner C',stable_no:'04',status:'Out',breed:'Arabian'}];
 const data={horses,
 income:[
-{id:1,date:date(-12),due_date:date(-12),customer_name:'Demo Owner A',horse_name:'Sultan',activity:'Livery',amount_bd:250,paid_bd:250,status:'Paid',notes:'Sample livery'},
+{id:1,date:date(-12),due_date:date(-12),customer_name:'Demo Owner A',horse_name:'Royal Champion',activity:'Livery',amount_bd:250,paid_bd:250,status:'Paid',notes:'Sample livery'},
 {id:2,date:date(-6),due_date:date(-6),customer_name:'Demo Rider B',horse_name:'Noor',activity:'Hack',amount_bd:35,paid_bd:35,status:'Paid'},
 {id:3,date:date(-2),due_date:date(5),customer_name:'Demo Rider C',horse_name:'Majd',activity:'Lesson',amount_bd:80,paid_bd:40,status:'Pending',notes:'Sample lesson'},
 {id:4,date:date(-1),due_date:date(1),customer_name:'Demo Rider D',horse_name:'Noor',activity:'Hack',amount_bd:35,paid_bd:0,status:'Pending',notes:'BOOKING REQUEST – Preview only'}],
@@ -24,7 +24,12 @@ schedule:[
 {id:1,date:date(),start_time:'16:00',end_time:'17:00',activity:'Lesson',customer_name:'Demo Rider C',horse_name:'Majd',instructor_id:1,instructor:'Demo Trainer',status:'Scheduled'},
 {id:2,date:date(1),start_time:'09:00',end_time:'10:00',activity:'Hack',customer_name:'Demo Rider D',horse_name:'Noor',instructor_id:1,status:'Scheduled'}],
 horse_health_profiles:[{id:1,horse_id:1,health_status:'Healthy'},{id:2,horse_id:2,health_status:'Healthy'}],
-horse_health_events:[],
+horse_health_events:[
+{id:1,horse_id:1,event_scope:'vaccination',event_type:'Vaccination',title:'Demo annual vaccination',event_date:date(-78),due_date:date(102),status:'Completed',priority:'Normal',severity:'None',veterinarian:'Demo Veterinarian',notes:'Illustrative vaccination record'},
+{id:2,horse_id:1,event_scope:'care',event_type:'Farrier',title:'Routine shoeing',event_date:date(-18),due_date:date(-18),status:'Completed',priority:'Normal',severity:'None',assigned_to:'Demo Farrier',notes:'Illustrative care record'},
+{id:3,horse_id:1,event_scope:'care',event_type:'Farrier',title:'Next shoeing',event_date:date(12),due_date:date(12),status:'Pending',priority:'Normal',severity:'None',assigned_to:'Demo Farrier',notes:'Illustrative reminder'},
+{id:4,horse_id:1,event_scope:'medical',event_type:'Veterinary Visit',title:'Routine checkup',event_date:date(-7),status:'Completed',priority:'Normal',severity:'None',veterinarian:'Demo Veterinarian',notes:'Illustrative medical record'}
+],
 show_office_competitions:[{id:1,competition_name:'CCE Sample Show',competition_date:date(12),venue:'Demo Arena',status:'Draft',notes:'Illustrative competition'}]};
 const profile={id:'preview-admin',username:'demo',full_name:'Preview Administrator',email:'demo@example.invalid',is_active:true};
 const role={id:'preview-role',code:'super_admin',name_en:'Preview administrator'};

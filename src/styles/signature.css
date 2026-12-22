@@ -956,3 +956,124 @@ html body #page-users .member-user-actions button { min-height: 44px; }
   html body :is(.ph-tile,.ride-card,.pkg-card,.stable-horse-card,.show-office-launch) { transition: none !important; }
   html body :is(.ph-tile,.ride-card,.pkg-card,.stable-horse-card,.show-office-launch):hover { transform: none !important; }
 }
+
+
+/* CCE Signature concept 2 — image-led hospitality and a bank-like workspace. */
+html body .ph{--ph-cream:#FCFAF4;--ph-navy2:#1E2B4A;--ph-gold:#C9A24C;background:#FCFAF4!important}
+html body .ph .ph-hero{padding:0!important;background:#1E2B4A!important;border:0}
+html body .ph .ph-arc{display:none!important}
+html body .ph .ph-nav{max-width:1180px;padding-inline:20px;height:calc(72px + env(safe-area-inset-top,0px))}
+html body .ph .ph-brand img{width:48px;height:48px}
+html body .ph .ph-brand strong{font-size:16px}
+html body .ph .ph-brand small{font-size:11px}
+html body .ph .sig-public-photo{width:100%;max-width:1180px;margin:0 auto;overflow:hidden;position:relative;background:#DEC9A7}
+html body .ph .sig-public-photo img{display:block;width:100%;height:clamp(250px,44vw,510px);object-fit:cover;object-position:50% 48%}
+html body .ph .sig-public-intro{max-width:1180px;padding:26px 20px 32px!important;margin:0 auto;background:#1E2B4A}
+html body .ph .sig-public-intro .ph-eyebrow{font-size:12px;letter-spacing:1.5px;color:#D9BA6C}
+html body .ph .sig-public-intro h1{font-size:clamp(27px,4vw,48px);font-weight:800;line-height:1.3;margin:10px 0 5px;color:#fff;letter-spacing:0}
+html body .ph .sig-public-intro .ph-lead{font-size:clamp(13px,1.6vw,17px);color:#E1E6EF;max-width:560px}
+html body .ph .sig-public-intro .ph-ctas{margin-top:21px}
+html body .ph .sig-public-intro .ph-ctas .ph-btn-gold{height:49px;min-height:49px;width:min(100%,420px);border-radius:8px!important;background:#C9A24C!important;border-color:#C9A24C!important;color:#1E2B4A!important;font-weight:800!important}
+html body .ph .ph-main{max-width:1180px;padding:28px 20px 52px}
+html body .ph .ph-head{margin-bottom:16px}
+html body .ph .ph-head h2{font-weight:800;font-size:clamp(20px,2.8vw,30px)}
+html body .ph .ph-head .ph-latin{display:none!important}
+html body .ph .sig-service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+html body .ph .sig-service-card{display:block;min-width:0;color:#1E2B4A!important;background:#fff;border:1px solid #E6DECD;border-radius:14px;overflow:hidden;text-decoration:none!important;box-shadow:0 6px 16px rgba(30,43,74,.06);transition:transform .18s ease,box-shadow .18s ease}
+html body .ph .sig-service-card:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(30,43,74,.12)}
+html body .ph .sig-service-card img{display:block;width:100%;height:auto;aspect-ratio:1.5;object-fit:cover}
+html body .ph .sig-service-copy{position:relative;padding:13px 16px 15px;text-align:start}
+html body .ph .sig-service-copy h3{color:#1E2B4A;font-weight:800;font-size:clamp(14px,2vw,22px);line-height:1.35;margin:0 0 4px}
+html body .ph .sig-service-copy>span:not(.sig-service-arrow){font-size:12px;color:#795919;font-weight:700;display:block}
+html body .ph .sig-service-arrow{position:absolute;inset-inline-end:15px;top:15px;font-size:19px;color:#A17C32}
+html body .ph .sig-lease-link{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #E6DECD;border-radius:12px;text-decoration:none!important;color:#1E2B4A!important;padding:12px 16px;margin-top:14px}
+html body .ph .sig-lease-link>span{flex:1}
+html body .ph .sig-lease-link strong,html body .ph .sig-lease-link small{display:block}
+html body .ph .sig-lease-link strong{font-weight:800}
+html body .ph .sig-lease-link small{color:#697183;font-size:12px}
+html body .ph .sig-lease-link i{color:#9C7A2E;font-size:22px}
+html body .ph .sig-photo-note{font-size:11px;color:#737B89;text-align:center;margin:10px 0 0}
+html body .ph .ph-steps{margin-top:26px}
+html body .ph .ph-price-card{border-top:1px solid #E6DECD;border-radius:14px}
+html body .ph .ph-contact{background:#1E2B4A}
+@media(max-width:700px){
+  html body .ph .ph-nav{height:calc(64px + env(safe-area-inset-top,0px));padding-inline:12px}
+  html body .ph .ph-brand img{width:39px;height:39px}
+  html body .ph .ph-brand strong{font-size:13px}
+  html body .ph .ph-brand small{font-size:10px}
+  html body .ph .sig-public-photo img{height:clamp(215px,58vw,330px);object-position:center 45%}
+  html body .ph .sig-public-intro{padding:22px 18px 25px!important}
+  html body .ph .sig-public-intro h1{font-size:26px}
+  html body .ph .sig-public-intro .ph-ctas{margin-top:15px}
+  html body .ph .ph-main{padding:18px 12px 35px}
+  html body .ph .sig-service-grid{gap:6px}
+  html body .ph .sig-service-card{border-radius:9px}
+  html body .ph .sig-service-card img{aspect-ratio:1/1;object-position:50% 50%}
+  html body .ph .sig-service-copy{text-align:center;padding:9px 3px 10px}
+  html body .ph .sig-service-copy h3{font-size:13px;line-height:1.35}
+  html body .ph .sig-service-copy>span:not(.sig-service-arrow){font-size:10px;line-height:1.4}
+  html body .ph .sig-service-arrow{display:none}
+}
+html body #page-main-dashboard .sig-bank-overview:empty,html body #page-main-dashboard .sig-quick-actions:empty{display:none}
+html body #page-main-dashboard .sig-bank-overview{background:#1E2B4A;color:#fff;border:1px solid #C9A24C;border-radius:20px;overflow:hidden;margin:0 0 16px;box-shadow:0 12px 26px rgba(30,43,74,.13)}
+html body #page-main-dashboard .sig-bank-greeting{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:20px 24px;border-bottom:1px solid rgba(255,255,255,.16)}
+html body #page-main-dashboard .sig-bank-brand{color:#D9BA6C;font:600 10px/1.5 Cinzel,serif;letter-spacing:1.2px}
+html body #page-main-dashboard .sig-bank-greeting h2{margin:4px 0;color:#fff;font:800 clamp(20px,2.7vw,29px)/1.3 Cairo,sans-serif}
+html body #page-main-dashboard .sig-bank-date{color:#CFD7E7;font-size:12px}
+html body #page-main-dashboard .sig-bank-greeting img{width:52px;height:52px;object-fit:contain}
+html body #page-main-dashboard .sig-bank-total{padding:22px 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+html body #page-main-dashboard .sig-bank-total small{color:#DCE2EF;font-size:14px;font-weight:700}
+html body #page-main-dashboard .sig-bank-number{font-size:clamp(28px,4vw,46px);font-weight:800;line-height:1.2;color:#fff;font-variant-numeric:tabular-nums;direction:ltr;display:flex;gap:7px;align-items:baseline}
+html body #page-main-dashboard .sig-bank-number i{color:#D9BA6C;font-size:13px;font-style:normal}
+html body #page-main-dashboard .sig-bank-summary{font-size:12px;color:#D2DAEA;line-height:1.5;margin-top:8px}
+html body #page-main-dashboard .sig-bank-chart{min-width:0;text-align:start}
+html body #page-main-dashboard .sig-bank-chart svg{width:100%;height:90px;display:block}
+html body #page-main-dashboard .sig-bank-chart-labels{display:flex;justify-content:space-between;color:#D2DAEA;font-size:10px}
+html body #page-main-dashboard .sig-quick-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:0 0 16px}
+html body #page-main-dashboard .sig-quick-action{min-width:0!important;min-height:84px!important;border:1px solid #E6DECD!important;background:#fff!important;border-radius:13px!important;box-shadow:0 3px 12px rgba(30,43,74,.04)!important;color:#1E2B4A!important;display:flex!important;flex-direction:column;justify-content:center;align-items:center;padding:10px 5px!important;gap:7px;font-weight:700!important;font-size:12px!important;line-height:1.2}
+html body #page-main-dashboard .sig-quick-action .cce-ic{width:22px;height:22px;color:#9A7630}
+html body #page-main-dashboard .sig-quick-action:hover{border-color:#C9A24C!important;background:#FCFAF4!important}
+html body #page-main-dashboard .dash-period-card{border-radius:13px!important}
+@media(max-width:700px){
+  html body #page-main-dashboard .sig-bank-greeting{padding:17px 16px}
+  html body #page-main-dashboard .sig-bank-greeting img{width:44px;height:44px}
+  html body #page-main-dashboard .sig-bank-total{grid-template-columns:1fr;padding:20px 16px;gap:12px}
+  html body #page-main-dashboard .sig-bank-chart svg{height:65px}
+  html body #page-main-dashboard .sig-quick-actions{gap:6px}
+  html body #page-main-dashboard .sig-quick-action{min-height:74px!important;font-size:10.5px!important}
+  html body.member-authenticated #dashGroupNav.nav-groups{background:#fff!important;border-top:1px solid #E6DECD!important}
+  html body.member-authenticated #dashGroupNav .nav-group-btn.active{color:#967124!important}
+}
+@media(min-width:1100px){
+  html body.member-authenticated #page-dashboard.active{display:grid!important;grid-template-columns:232px minmax(0,1fr);align-items:start;min-height:calc(100vh - 72px)}
+  html body.member-authenticated #page-dashboard #dashNav.dash-nav-wrap{position:sticky!important;top:var(--cce-header-h,72px)!important;min-height:calc(100vh - 72px);max-height:calc(100vh - var(--cce-header-h,72px));overflow-y:auto!important;background:#1E2B4A!important;border:0!important;padding:22px 13px!important;border-radius:0 0 14px 0;z-index:90!important}
+  html[dir="rtl"] body.member-authenticated #page-dashboard #dashNav.dash-nav-wrap{border-radius:0 0 0 14px}
+  html body.member-authenticated #dashGroupNav.nav-groups{display:flex!important;flex-direction:column!important;gap:7px!important;overflow:visible!important;margin:0 0 14px!important}
+  html body.member-authenticated #dashGroupNav .nav-group-btn{width:100%!important;justify-content:flex-start!important;border:1px solid transparent!important;border-radius:10px!important;background:transparent!important;color:#E4E9F3!important;min-height:47px!important;padding:9px 12px!important;gap:11px;font-size:14px!important}
+  html body.member-authenticated #dashGroupNav .nav-group-btn.active{background:#C9A24C!important;color:#1E2B4A!important}
+  html body.member-authenticated #dashSubNav.nav-subtabs{display:flex!important;flex-direction:column;gap:5px!important;border-top:1px solid rgba(255,255,255,.17)!important;padding:13px 0 0!important;overflow:visible!important}
+  html body.member-authenticated #dashSubNav.nav-subtabs.sub-single{display:none!important}
+  html body.member-authenticated #dashSubNav.nav-subtabs .nav-btn{width:100%;min-height:40px!important;text-align:start;background:transparent!important;color:#C9D3E4!important;border-radius:8px!important;padding:9px 13px!important}
+  html body.member-authenticated #dashSubNav.nav-subtabs .nav-btn.active{background:rgba(201,162,76,.17)!important;color:#F1D592!important}
+  html body.member-authenticated #page-dashboard>.content{width:100%;max-width:1460px;min-width:0;padding:24px clamp(18px,2.5vw,36px)}
+}
+/* Horse passport: a real profile composition instead of an oversized emoji. */
+html body .horse-profile-shell .sig-passport-header{display:grid;grid-template-columns:minmax(135px,38%) minmax(0,1fr);padding:0!important;gap:0!important;overflow:hidden;align-items:stretch!important}
+html body .horse-profile-shell .sig-passport-photo{position:relative;min-height:188px;background:#243658;display:grid;place-items:center}
+html body .horse-profile-shell .sig-passport-photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+html body .horse-profile-shell .sig-passport-photo small{position:absolute;bottom:5px;inset-inline-start:5px;background:rgba(30,43,74,.84);color:#fff;padding:3px 6px;font-size:9px;border-radius:4px}
+html body .horse-profile-shell .sig-passport-photo .cce-ic{width:70px;height:70px;color:#C9A24C}
+html body .horse-profile-shell .sig-passport-info{padding:16px;display:flex;flex-direction:column;justify-content:center;gap:8px;min-width:0}
+html body .horse-profile-shell .sig-passport-info h3{color:#fff;margin:0;font-size:clamp(20px,3vw,31px);overflow-wrap:anywhere}
+html body .horse-profile-shell .sig-passport-info p{color:#DCE2EF;margin:0;font-size:13px;overflow-wrap:anywhere}
+html body .horse-profile-shell .sig-passport-label{color:#D8B75F;font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+html body .horse-profile-shell .sig-passport-badges{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+html body .horse-profile-shell .sig-passport-badges .badge{background:#fff!important;color:#1E2B4A!important}
+html body .horse-profile-shell .sig-passport-info .horse-profile-score{width:115px;flex:auto;min-height:0;padding:7px 10px}
+html body .horse-profile-shell .sig-passport-info .horse-profile-score b{font-size:24px}
+@media(max-width:440px){
+  html body .horse-profile-shell .sig-passport-header{grid-template-columns:1fr}
+  html body .horse-profile-shell .sig-passport-photo{height:185px}
+  html body .horse-profile-shell .sig-passport-info{padding:14px}
+}
+@media(prefers-reduced-motion:reduce){html body .sig-service-card{transition:none!important}}

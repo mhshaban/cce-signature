@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; base-uri 'self'"/>
-<script src="preview.js"></script>
+<script src="preview.js?v=4740-signature-concept-2"></script>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <!-- PWA -->
 <link href="manifest.json" id="cceManifestLink" rel="manifest"/>
@@ -41,7 +41,7 @@
 <link href="src/styles/unify.css?v=20261222-4740" rel="stylesheet"/>
 <link href="src/styles/forms.css?v=20261222-4740" rel="stylesheet"/>
 <link href="src/components/public-home/public-home.css?v=20261222-4740" rel="stylesheet"/>
-<link href="src/styles/signature.css?v=4740-signature-preview-6" rel="stylesheet"/>
+<link href="src/styles/signature.css?v=4740-signature-concept-2" rel="stylesheet"/>
 </head>
 <body class="page-home">
 <div style="position:relative;z-index:5;background:#1a2744;color:#e8d2a1;font:700 11px Cairo,sans-serif;text-align:center;padding:4px 8px">CCE SIGNATURE · PREVIEW | نسخة تجريبية — بيانات وهمية</div>
@@ -95,49 +95,37 @@
 <button class="ph-btn ph-btn-gold ph-btn-sm" id="publicMemberButton" onclick="navigate('admin')" type="button"><i aria-hidden="true" data-ph-ic="lock"></i><span data-i18n="publicLogin">دخول</span></button>
 </div>
 </header>
-<div class="ph-hero-inner">
-<img alt="Country Club Equestrian" class="ph-hero-logo" src="icons/logo-gold.png"/>
-<div class="ph-eyebrow ph-latin">JANUSAN · BAHRAIN</div>
-<h1 data-i18n="publicHeroTitle"><span class="ph-thin">حيث تبدأ</span>علاقتك <em>بالخيل</em></h1>
-<p class="ph-lead" data-i18n="publicHeroDescription">دروس ركوب، جولات عائلية، وإيواء متكامل لخيلك. احجز في دقيقة وبدون إنشاء حساب.</p>
-<div class="ph-ctas">
-<a class="ph-btn ph-btn-gold ph-btn-lg" data-i18n="publicBookNow" href="#guest-services" onclick="event.preventDefault();phScrollTo('guest-services')">احجز الآن</a>
-<a class="ph-btn ph-btn-ghost ph-btn-lg" href="https://wa.me/97332266061" rel="noopener noreferrer" target="_blank"><i aria-hidden="true" data-ph-ic="message"></i><span data-i18n="publicContactUs">تواصل معنا</span></a>
+<div class="sig-public-photo">
+  <img src="assets/signature/hero.jpg" alt="Illustrative equestrian club with a bay horse at sunrise" width="768" height="512"/>
 </div>
-<div class="ph-facts">
-<div class="ph-fact"><b>5<i data-i18n="publicCurrency">د.ب</i></b><span data-i18n="publicFactTours">تبدأ الجولات</span></div>
-<div class="ph-fact"><b>10<i data-i18n="publicCurrency">د.ب</i></b><span data-i18n="publicFactLesson">الحصة التدريبية</span></div>
-<div class="ph-fact"><b>90<i data-i18n="publicCurrency">د.ب</i></b><span data-i18n="publicFactLivery">الإيواء الشهري</span></div>
-</div>
+<div class="ph-hero-inner sig-public-intro">
+  <div class="ph-eyebrow ph-latin">COUNTRY CLUB EQUESTRIAN</div>
+  <h1 data-i18n="publicHeroTitle">تجربة فروسية استثنائية</h1>
+  <p class="ph-lead" data-i18n="publicHeroDescription">الشغف بالفروسية. التميز في كل التفاصيل.</p>
+  <div class="ph-ctas"><a class="ph-btn ph-btn-gold ph-btn-lg" data-i18n="publicBookNow" href="#guest-services" onclick="event.preventDefault();phScrollTo('guest-services')">احجز تجربتك</a></div>
 </div>
 </section>
 <main class="ph-main">
 <section aria-labelledby="guest-services-title" id="guest-services">
 <div class="ph-head"><h2 data-i18n="publicChooseExperience" id="guest-services-title">اختر تجربتك</h2><span class="ph-latin">SERVICES</span></div>
-<div class="ph-tiles">
-<a class="ph-tile ph-tile-big ph-t-navy" href="#" onclick="event.preventDefault();navigate('training')">
-<i aria-hidden="true" class="ph-tile-bg" data-ph-ic="cap"></i>
-<span class="ph-tag" data-i18n="publicMostPopular">الأكثر طلبًا</span>
-<h3 data-i18n="publicTrainingTitle">تدريب ركوب الخيل</h3>
-<p data-i18n="publicTrainingDescription">حصص للمبتدئين والمتقدمين، صباحًا ومساءً.</p>
-<span class="ph-go"><span data-i18n="publicBookTraining">احجز تدريبًا</span><span class="ph-go-price">· <span data-i18n="publicFrom">من</span> 10 <span data-i18n="publicCurrency">د.ب</span></span><i aria-hidden="true" class="ph-go-arrow" data-ph-ic="back"></i></span>
-</a>
-<a class="ph-tile ph-t-gold" href="#" onclick="event.preventDefault();navigate('booking')">
-<span class="ph-price">5 <span data-i18n="publicCurrency">د.ب</span></span>
-<i aria-hidden="true" class="ph-tile-bg" data-ph-ic="horse"></i><i aria-hidden="true" class="ph-tile-ic" data-ph-ic="horse"></i>
-<h3 data-i18n="publicToursTitle">جولات ركوب الخيل</h3><p data-i18n="publicToursTag">جولات ترفيهية وتجارب عائلية</p>
-</a>
-<a class="ph-tile ph-t-green" href="#" onclick="event.preventDefault();navigate('livery')">
-<span class="ph-price">90 <span data-i18n="publicCurrency">د.ب</span></span>
-<i aria-hidden="true" class="ph-tile-bg" data-ph-ic="home"></i><i aria-hidden="true" class="ph-tile-ic" data-ph-ic="home"></i>
-<h3 data-i18n="publicLiveryTitle">خدمات إيواء الخيل</h3><p data-i18n="publicLiveryTag">إيواء شهري ورعاية يومية</p>
-</a>
-<a class="ph-tile ph-tile-wide ph-t-clay" href="#" onclick="event.preventDefault();navigate('lease')">
-<i aria-hidden="true" class="ph-tile-bg" data-ph-ic="key"></i><i aria-hidden="true" class="ph-tile-ic" data-ph-ic="key"></i>
-<span class="ph-tile-text"><h3 data-i18n="publicLeaseTitle">إيجار طويل الأمد</h3><p data-i18n="publicLeaseTagShort">حصان مخصص لك، السعر حسب الاتفاق</p></span>
-<i aria-hidden="true" class="ph-tile-arrow" data-ph-ic="back"></i>
-</a>
+<div class="sig-service-grid">
+  <a class="sig-service-card" href="#" onclick="event.preventDefault();navigate('training')">
+    <img src="assets/signature/training.jpg" alt="" width="768" height="512" loading="lazy"/>
+    <div class="sig-service-copy"><h3 data-i18n="sigTraining">التدريب</h3><span>10 <span data-i18n="publicCurrency">د.ب</span> <span data-i18n="sigFrom">ابتداءً من</span></span><span class="sig-service-arrow" aria-hidden="true">↗</span></div>
+  </a>
+  <a class="sig-service-card" href="#" onclick="event.preventDefault();navigate('booking')">
+    <img src="assets/signature/rides.jpg" alt="" width="768" height="512" loading="lazy"/>
+    <div class="sig-service-copy"><h3 data-i18n="sigRides">الجولات</h3><span>5 <span data-i18n="publicCurrency">د.ب</span> <span data-i18n="sigFrom">ابتداءً من</span></span><span class="sig-service-arrow" aria-hidden="true">↗</span></div>
+  </a>
+  <a class="sig-service-card" href="#" onclick="event.preventDefault();navigate('livery')">
+    <img src="assets/signature/livery.jpg" alt="" width="768" height="512" loading="lazy"/>
+    <div class="sig-service-copy"><h3 data-i18n="sigLivery">الإيواء</h3><span>90 <span data-i18n="publicCurrency">د.ب</span> <span data-i18n="sigMonthly">شهريًا</span></span><span class="sig-service-arrow" aria-hidden="true">↗</span></div>
+  </a>
 </div>
+<a class="sig-lease-link" href="#" onclick="event.preventDefault();navigate('lease')">
+  <i aria-hidden="true" data-ph-ic="key"></i><span><strong data-i18n="publicLeaseTitle">إيجار الخيل</strong><small data-i18n="publicLeaseTagShort">حصان مخصص لك، السعر حسب الاتفاق</small></span><i aria-hidden="true" data-ph-ic="back"></i>
+</a>
+<p class="sig-photo-note" data-i18n="sigPhotoNote">صور توضيحية مؤقتة — وليست صور النادي الفعلية.</p>
 </section>
 <section aria-label="How to book" class="ph-steps">
 <div class="ph-step"><span class="ph-num ph-latin">01</span><div><b data-i18n="publicStep1Title">اختر الخدمة</b><p data-i18n="publicStep1Text">تدريب، جولة، إيواء، أو إيجار</p></div></div>
@@ -960,6 +948,8 @@
 </div>
 <div class="content">
 <div class="section active" id="page-main-dashboard">
+<div id="signatureBankOverview" class="sig-bank-overview"></div>
+<div id="signatureQuickActions" class="sig-quick-actions"></div>
 <div class="overdue-banner hidden" id="overdueBanner">
 <div style="font-size:32px">⚠️</div>
 <div><div style="font-weight:700;font-size:16px">Overdue Payments</div><div id="overdueText" style="font-size:13px;opacity:.9"></div></div>
@@ -1396,11 +1386,12 @@
 <script src="src/modules/horses/profile/vaccinations-panel.js?v=20261222-4740"></script>
 <script src="src/modules/horses/profile/care-panel.js?v=20261222-4740"></script>
 <script src="src/modules/horses/profile/timeline-panel.js?v=20261222-4740"></script>
-<script src="src/modules/horses/profile/profile-shell.js?v=20261222-4740"></script>
+<script src="src/modules/horses/profile/profile-shell.js?v=4740-signature-concept-2"></script>
 <script src="src/modules/health/movement-log.js?v=20261222-4740"></script>
 <script src="src/modules/paddocks/paddock-board.js?v=20261222-4740"></script>
 <script src="src/modules/feed/bran-stock.js?v=20261222-4740"></script>
-<script src="app-core.js?v=20261222-4740"></script>
+<script src="app-core.js?v=4740-signature-concept-2"></script>
+<script src="signature-dashboard.js?v=4740-signature-concept-2"></script>
 <script src="src/modules/finance/reports-tools.js?v=20261222-4740"></script>
 <script src="app-branding.js?v=20261222-4740"></script>
 <script src="show-office.js?v=20261222-4740"></script>
